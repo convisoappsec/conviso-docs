@@ -2,7 +2,7 @@
 id: security-feed
 title: Security Feed
 sidebar_label: Security Feed
-description: Use the Security Feed as the platform home to monitor risk trends, vulnerability growth, active initiatives, and common next actions.
+description: Use the Security Feed as the platform home to monitor risk variation over the last three months, new vulnerabilities from the last seven days, projects in analysis, and common next actions.
 keywords: [Security Feed, Conviso Platform, home, risk score, vulnerabilities, projects]
 image: '/static/img/securityfeedseo.png'
 ---
@@ -14,9 +14,9 @@ It gives you a quick operational summary of your current AppSec scenario so you 
 
 The current layout is organized around four main blocks:
 
-* risk trend visibility;
-* vulnerability growth visibility;
-* active initiatives in execution;
+* risk variation from the last three months;
+* new vulnerabilities from the last seven days;
+* projects in execution with the `ANALYSIS` status;
 * quick access to common actions.
 
 ## Access the Security Feed
@@ -31,9 +31,9 @@ To access the Security Feed, click **Security Feed** in the left-hand menu.
 
 ## What You Can See on This Screen
 
-### Risk Score Over Time
+### Risk Variation
 
-This card shows how the overall risk score evolves over time.
+This card shows how the overall risk score changed during the last three months.
 It helps you understand whether the security posture is improving, remaining stable, or deteriorating.
 
 Use this view to:
@@ -46,7 +46,7 @@ The card also provides a direct shortcut to [Asset Management](./asset-managemen
 
 ### New Vulnerabilities
 
-This card shows the volume of new vulnerabilities over time, grouped by severity.
+This card shows the volume of vulnerabilities created during the last seven days, grouped by severity.
 It helps teams identify whether the vulnerability backlog is growing and which severity bands are increasing faster.
 
 Use this view to:
@@ -57,9 +57,9 @@ Use this view to:
 
 The **Manage vulnerabilities** action takes you to the [Vulnerabilities](./vulnerabilities.md) area for detailed investigation and follow-up.
 
-### Initiatives in Progress
+### Projects in Execution
 
-This section lists the projects that are currently active, showing their names, initiative type, and estimated effort information.
+This section lists projects whose status is `ANALYSIS`, showing their names, initiative type, and estimated effort information.
 
 Use this view to:
 
