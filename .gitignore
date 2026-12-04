@@ -35,5 +35,7 @@ yarn-error.log*
 
 # Auto-generated GraphQL documentation
 docs/api/graphql/documentation
+# Per-page Markdown copies served to LLM tools
+static/llms/
 # Local auth/session artifacts
 .auth/

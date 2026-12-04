@@ -154,13 +154,14 @@ export default function DocActions({ metadata }) {
   };
 
   const askAssistant = service => {
-    const prompt = `Read from ${pageUrl} so I can ask questions about it.`;
+    const markdownUrl = new URL(sourcePath, window.location.origin).toString();
+    const prompt = `Read the Markdown source at ${markdownUrl} so I can ask questions about ${pageUrl}.`;
     const assistantUrl = service === 'ChatGPT'
       ? `https://chatgpt.com/?hints=search&q=${encodeURIComponent(prompt)}`
       : `https://claude.ai/new?q=${encodeURIComponent(prompt)}`;
 
     window.open(assistantUrl, '_blank', 'noopener,noreferrer');
-    setFeedback(`Opening ${service} with this page's Markdown source.`);
+    setFeedback(`Opening ${service} with this page's Markdown source URL.`);
   };
 
   return (
@@ -183,8 +184,8 @@ export default function DocActions({ metadata }) {
           <MenuItem icon="mcp" label="Copy MCP config" description="Copy the Conviso MCP setup without your API key" onClick={() => confirmCopy(mcpConfig, 'MCP configuration copied.')} />
           <MenuItem icon="cursor" label="Add to Cursor" description="Install the MCP config in Cursor, then add your API key" external onClick={() => { window.location.assign(getCursorInstallUrl()); setFeedback('Opening Cursor installation.'); }} />
           <MenuItem icon="vscode" label="Copy VS Code config" description="Copy the VS Code-specific MCP configuration" onClick={() => confirmCopy(vscodeMcpConfig, 'VS Code configuration copied.')} />
-          <MenuItem icon="chatgpt" label="Ask ChatGPT" description="Open ChatGPT to search this page" external onClick={() => askAssistant('ChatGPT')} />
-          <MenuItem icon="claude" label="Ask Claude" description="Open Claude with this page's Markdown source" external onClick={() => askAssistant('Claude')} />
+          <MenuItem icon="chatgpt" label="Ask ChatGPT" description="Open ChatGPT with this page's Markdown URL" external onClick={() => askAssistant('ChatGPT')} />
+          <MenuItem icon="claude" label="Ask Claude" description="Open Claude with this page's Markdown URL" external onClick={() => askAssistant('Claude')} />
           {feedback && <p className={styles.feedback} role="status">{feedback}</p>}
         </div>
       )}
