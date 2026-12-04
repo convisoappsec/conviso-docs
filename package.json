@@ -5,9 +5,13 @@
   "packageManager": "yarn@4.7.0",
   "scripts": {
     "docusaurus": "docusaurus",
+    "generate:llms-markdown": "node scripts/generate-llms-markdown.mjs",
+    "prestart": "yarn generate:llms-markdown",
     "start": "docusaurus start",
+    "prebuild": "yarn generate:llms-markdown",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
+    "predeploy": "yarn generate:llms-markdown",
     "deploy": "docusaurus deploy",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
