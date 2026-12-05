@@ -73,6 +73,7 @@
     "playwright": "^1.58.2"
   },
   "resolutions": {
+    "cross-spawn": "^7.1.0",
     "tar-fs": "^3.1.1",
     "mdast-util-to-hast": "^13.2.1"
   }
