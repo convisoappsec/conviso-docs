@@ -79,6 +79,7 @@ module.exports = {
             'posture-management/vulnerability-kpi',
             'posture-management/security-champions-metrics',
             'posture-management/aspm-coverage',
+            'posture-management/application-metrics',
           ],
         },
         {
