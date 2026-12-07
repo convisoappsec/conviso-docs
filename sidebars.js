@@ -319,6 +319,7 @@ module.exports = {
                 'integrations/businessmap',
                 'integrations/clickup',
                 'integrations/freshdesk',
+                'integrations/freshservice',
                 'integrations/jira',
                 'integrations/linear',
                 {
