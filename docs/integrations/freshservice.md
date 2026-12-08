@@ -30,7 +30,7 @@ See [Receiving status changes from Freshservice](#receiving-status-changes-from-
 ## Prerequisites
 
 1. A Freshservice account, and administrator access to it, to create the integration user and the workflow.
-2. A **contact in Freshservice** to own the incidents Conviso Platform opens. See [Requester](#requester-required).
+2. An email address to be the requester of the incidents Conviso Platform opens, such as an internal automation mailbox. See [Requester](#requester-required).
 
 ## Create an integration user
 
@@ -142,7 +142,7 @@ Freshservice does not sign its webhook calls. **The token in the URL is the only
 6. Save the workflow and **activate** it.
 
 :::note Why the body matters
-Conviso Platform reads the ticket id from the `ticket_id` field and then reads the current status from the Freshservice API, so the status itself does not need to be sent. Do not use the **Simple** content option: it places the fields under a different structure, and Conviso Platform ignores the call.
+Conviso Platform reads the ticket id from the `ticket_id` field at the top level of the body and then reads the current status from the Freshservice API, so the status itself does not need to be sent. Use the **Advanced** content option with the body above: a call without `ticket_id` at the top level is ignored.
 
 **Test Webhook** in Freshservice does not fill in placeholders, so a test call only confirms that the address is reachable.
 :::
@@ -151,7 +151,7 @@ Conviso Platform reads the ticket id from the `ticket_id` field and then reads t
 
 1. Move an incident Conviso Platform created to another status.
 2. Open the vulnerability in Conviso Platform and confirm its status changed.
-3. If it did not, open **Recent deliveries** on the integration screen. Every inbound event is recorded there, applied, skipped or refused, with the reason.
+3. If it did not, open **Recent deliveries** on the integration screen. The calls Conviso Platform processed for its own incidents are recorded there, with the outcome and the reason. Calls with a wrong address or token, calls without `ticket_id` and calls about tickets Conviso Platform did not create are not recorded: if nothing shows up, check the workflow's callback URL and body.
 
 ## Support
 
