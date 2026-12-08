@@ -84,12 +84,14 @@ On the integration screen, add a configuration:
 Only the **Identified** status is required in the mapping. A vulnerability is born `identified`, so without that row no incident is ever created. A Freshservice status can be mapped to only one Conviso Platform status, because a status coming back from Freshservice has to mean one thing.
 
 :::note
-Only **custom** required fields are listed. If your account also makes a default field required, such as **Category** or **Department**, Freshservice refuses the incident, and **Recent deliveries** names the field it asked for.
+Only **custom** required fields are listed, and only **text**, **dropdown** and **date** fields are supported. Conviso Platform sends every value as text, so Freshservice refuses a required field of any other type, such as **number** or **checkbox**, and no incident is created. If your account requires one, make it optional for agents in Freshservice before using the integration.
+
+If your account also makes a default field required, such as **Category** or **Department**, Freshservice refuses the incident too. In both cases, **Recent deliveries** names the field Freshservice refused.
 :::
 
 ## Priority
 
-Each incident's priority follows the vulnerability's severity: Critical is **Urgent**, High is **High**, Medium is **Medium**, and Low is **Low**.
+Each incident's priority follows the vulnerability's severity: Critical is **Urgent**, High is **High**, Medium is **Medium**, and Low and Notification are **Low**.
 
 Freshservice's **Priority Matrix**, enabled by default, calculates the priority from **urgency** and **impact** and replaces the priority Conviso Platform sends. So Conviso Platform also sends urgency and impact, matched to the severity:
 
