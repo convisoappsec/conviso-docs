@@ -79,7 +79,6 @@ On the integration screen, add a configuration:
 | Group | Optional. Leave empty to use the default queue. |
 | Required fields | Shown only when your account requires custom fields on every ticket. Each one needs a value, or Freshservice refuses the incident. |
 | Status Mapping | Which Freshservice status each Conviso Platform vulnerability status corresponds to. |
-| Urgency and impact | Optional, per severity. See [Priority](#priority). |
 
 Only the **Identified** status is required in the mapping. A vulnerability is born `identified`, so without that row no incident is ever created. A Freshservice status can be mapped to only one Conviso Platform status, because a status coming back from Freshservice has to mean one thing.
 
@@ -103,7 +102,7 @@ Freshservice's **Priority Matrix**, enabled by default, calculates the priority 
 | Low | Low | Low | Low |
 | Notification | Low | Low | Low |
 
-To send different levels for a severity, set them under **Urgency and impact** in the configuration. If you changed the Priority Matrix in **Admin → Priority Matrix**, the resulting priority follows your matrix.
+These levels are fixed per severity and cannot be changed in the configuration. If you changed the Priority Matrix in **Admin → Priority Matrix**, the resulting priority follows your matrix.
 
 ## Receiving status changes from Freshservice
 
