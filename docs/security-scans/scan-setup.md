@@ -14,7 +14,7 @@ keywords: [scan setup, Conviso AST, PR scans, AST orchestrator, branch pattern, 
 - **Conviso PR Scans**: which pull requests get a security check.
 - **AST modules**: which AST modules run.
 
-There is one setup per ALM connection: a GitHub organization or user account, or your company's GitLab, Azure DevOps, or Bitbucket integration. Connecting the ALM itself, and choosing which repositories Conviso can read, stays in [Integrations](../integrations/integrations_intro.md). You can also connect a new organization without leaving Scan Setup.
+There is one setup per ALM connection: a GitHub organization or user account, an Azure DevOps connection (one per Microsoft Entra tenant), or your company's GitLab or Bitbucket integration. Connecting the ALM itself, and choosing which repositories Conviso can read, stays in [Integrations](../integrations/integrations_intro.md). You can also connect a new organization without leaving Scan Setup.
 
 :::info Moved from the integration pages
 The **AST Scans** and **PR Scans** settings, the orchestrator fields, and the repository table used to be on each ALM's integration page. They are now in Scan Setup. The integration page shows a [summary card](#from-the-integration-page) that opens the setup.
@@ -65,13 +65,13 @@ Choose the **ALM**, then the **Organization**. An organization that already has 
 
 ![Choose the connection of a new setup](../../static/img/screenshots/scan-setup-new-connection-20261104-191108.png "Choose the connection of a new setup")
 
-To use an organization that is not connected yet, click **Connect a new organization**, or **Connect GitHub**, **Connect GitLab**, and so on when the ALM has no connection yet. GitLab, Azure DevOps, and Bitbucket hold one connection per company, so for them the button shows only while there is none. You sign in on the ALM and come back to the wizard:
+To use an organization that is not connected yet, click **Connect a new organization**, or **Connect GitHub**, **Connect GitLab**, and so on when the ALM has no connection yet. GitLab and Bitbucket hold one connection per company, so for them the button shows only while there is none. Azure DevOps holds one connection per Microsoft Entra tenant. You sign in on the ALM and come back to the wizard:
 
 | ALM | What you do |
 | :--- | :--- |
 | **GitHub** | Install the Conviso GitHub App on the organization. Back in the wizard, click **Continue on GitHub** to authorize Conviso to read the organization. See [GitHub Integration](../integrations/github.md). |
 | **GitLab** | Sign in to GitLab, then choose the groups and projects Conviso can read and click **Authorize and import**. See [GitLab Integration](../integrations/gitlab-repositories.md). |
-| **Azure DevOps** | Sign in with your Microsoft account, or enter the credentials of a [service principal](../integrations/azure-devops-service-principal.md). Then choose the organizations and repositories and click **Authorize and import**. See [Azure DevOps Integration](../integrations/azure-devops.md). |
+| **Azure DevOps** | Type the **Organization** (and, under **Advanced options**, the **Tenant** if needed) and sign in with your Microsoft account, or enter the credentials of a [service principal](../integrations/azure-devops-service-principal.md). Then choose the organizations and repositories and click **Authorize and import**. See [Azure DevOps Integration](../integrations/azure-devops.md). |
 | **Bitbucket** | Sign in to Bitbucket, then choose the workspaces and repositories and click **Authorize and import**. See [Bitbucket Integration](../integrations/bitbucket.md). |
 
 :::tip

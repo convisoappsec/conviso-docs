@@ -131,7 +131,7 @@ A **new Azure DevOps organization** is different: you must run Part B again for 
 ### C1 – Open the integration
 
 1. Open **Integrations**.
-2. Open **Azure DevOps** and click **Connect** (or open an existing integration to reconnect).
+2. Open **Azure DevOps** and click **Connect**. On the **Azure DevOps** page, click **Add connection**, or click an existing connection to reconnect it.
 
 You can also connect from **DevSecOps → Scan Setup**: in a new setup, choose Azure DevOps and **Connect Azure DevOps**. The same fields appear there. See [Scan Setup](../security-scans/scan-setup.md).
 
@@ -147,7 +147,7 @@ You can also connect from **DevSecOps → Scan Setup**: in a new setup, choose A
 
 On success, Conviso opens **Authorize access**.
 
-If the company already had an Azure DevOps integration (for example OAuth) and you connect with a service principal, Conviso keeps only the organizations already stored that this principal can still access. Review the list on **Authorize access**.
+A company has one Azure DevOps connection per Microsoft Entra tenant. If the company already has a connection in the principal's tenant (for example, an OAuth one), connecting the service principal updates that connection, and Conviso keeps only the organizations already stored that this principal can still access. Review the list on **Authorize access**. A principal of another tenant creates a new connection.
 
 ### C3 – Authorization
 
@@ -162,14 +162,14 @@ If the company already had an Azure DevOps integration (for example OAuth) and y
 
 ### C4 – After authorizing
 
-The Azure DevOps page shows **Authorized access**, with **Check connection** at the top and **Remove integration** at the bottom. Imported repositories, PR scans, and the AST orchestrator are managed in [Scan Setup](../security-scans/scan-setup.md).
+The connection's page shows **Authorized access**, with **Check connection** at the top and **Remove integration** at the bottom. Imported repositories, PR scans, and the AST orchestrator are managed in [Scan Setup](../security-scans/scan-setup.md).
 
 **Check connection** renews the application token with Entra and checks each configured organization. It fails if no organizations are configured.
 
 ## Rotating the client secret
 
 1. In Entra, create a new client secret and copy the **Value**.
-2. In Conviso, open the Azure DevOps integration → **Login** → **Service Principal**.
+2. In Conviso, open **Azure DevOps**, click the connection of the service principal, then **Reconnect** → **Service Principal**.
 3. Paste the new secret (and the same tenant ID and client ID if needed) and connect again.
 4. Confirm the organizations on **Authorization**, then use **Check connection** if you want to verify.
 
