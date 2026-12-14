@@ -139,7 +139,7 @@ day produces a short message — and a company with nothing to report gets no me
 | **Risk score changes from yesterday** | How many assets ended the day with a Risk Score different from the one they had before. An asset that changed and came back to the same value is not counted. See [Risk Score](risk-score.md). |
 | **New assets created yesterday** | How many assets were created. |
 | **SLA alerts** | How many vulnerabilities crossed the **Approaching** threshold (75% of the SLA window) or **Breached** it. See [Remediation SLA](../vulnerability-management/remediation-sla.md). |
-| **Risk acceptance** | How many risk acceptances expire today or in seven days. |
+| **Risk acceptance** | How many risk acceptances expire today or in seven days. For what happens next, see [When a Risk Acceptance Expires](../vulnerability-management/workflow-status.md#when-a-risk-acceptance-expires). |
 
 Every line links back to the platform with the filters already applied, so you land on the
 exact list the number refers to.
