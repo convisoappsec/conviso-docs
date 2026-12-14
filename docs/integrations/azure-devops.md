@@ -198,6 +198,8 @@ Once authorized, the connection's page shows:
 - **Remove integration**: removes this connection only, with its Service Hooks. The other connections are kept. Assets already imported and their findings stay.
 - **Check connection** and **Reconnect**, at the top, confirm or renew Conviso's access. **Reconnect** must sign in to the connection's own tenant. A sign-in to another tenant is refused with *"You signed in to a different tenant from this connection. To connect another tenant, add a new connection."* To connect another tenant, use **Add connection** on the **Azure DevOps** page.
 
+Scans are set up per connection, and **Conviso PR Scans** and **Conviso AST Scans** are turned on for each one. PR scans run on Conviso's side and need no pipeline of yours. AST scans after a merge run the orchestrator pipeline of the connection that owns the repository. So each connection needs its own [orchestrator pipeline](./azure-devops-ast-orchestrator.md), in an organization of that connection's tenant. A connection without an orchestrator does not run AST scans.
+
 ---
 
 ## Authorize all repositories – how new repos and projects are included
