@@ -16,7 +16,7 @@ keywords:
 
 # Azure DevOps AST Orchestrator
 
-The Conviso Platform **Azure DevOps AST Orchestrator** runs Conviso AST from **one** Azure Pipeline (the orchestrator). Application repositories do **not** need a Conviso pipeline of their own.
+The Conviso Platform **Azure DevOps AST Orchestrator** runs Conviso AST from **one** Azure Pipeline (the orchestrator) for each Azure DevOps connection. Application repositories do **not** need a Conviso pipeline of their own.
 
 When an eligible pull request is **merged**, Conviso triggers that pipeline and passes the target repository and branch. The job obtains a short-lived clone credential from the Platform (using your API key), clones the target repository, runs `conviso ast run`, and sends findings to the mapped asset.
 
@@ -28,7 +28,7 @@ You do **not** store a PAT or map `System.AccessToken` for clone — only `CONVI
 flowchart LR
     A[PR merged on target repo] --> B[Conviso Platform]
     B -->|Pipeline run with<br/>repo + branch| C[Orchestrator pipeline<br/>azure-pipelines.yml]
-    C -->|conviso-ast-repository-token<br/>integration OAuth token| D[Clone target repo]
+    C -->|conviso-ast-repository-token<br/>connection access token| D[Clone target repo]
     D --> E[conviso ast run]
     E --> F[Findings on the asset]
 ```
@@ -36,7 +36,7 @@ flowchart LR
 What Conviso checks before dispatching:
 
 1. The event is a pull request that was **merged**.
-2. **Conviso AST Scans** is on in the Azure DevOps [Scan Setup](../security-scans/scan-setup.md).
+2. **Conviso AST Scans** is on in the [Scan Setup](../security-scans/scan-setup.md) of the Azure DevOps connection that owns the repository.
 3. The repository is an **imported asset** that is **enabled**.
 4. The PR **destination branch** matches the configured merge target (see [Merge target branch](#merge-target-branch) below).
 
@@ -44,6 +44,16 @@ The pipeline always appears on the **orchestrator** project (not on the applicat
 
 :::note
 **Execution costs:** Pipelines run in your Azure Pipelines environment and consume your Azure Pipeline runtime.
+:::
+
+:::info One orchestrator per connection
+A company has one [Azure DevOps connection](./azure-devops.md) per Microsoft Entra tenant, and each connection has its own setup in Scan Setup. After a merge, Conviso starts the orchestrator of the connection that owns the repository, with that connection's credentials. So:
+
+- The orchestrator must be in an Azure DevOps organization of that connection's tenant.
+- A connection without an orchestrator does not run AST scans, even if another connection has one.
+- With connections in two tenants, follow this guide once for each connection.
+
+See [Set up the scans](./azure-devops.md#step-5--set-up-the-scans).
 :::
 
 ---
@@ -54,10 +64,10 @@ Work in this order: **Azure DevOps setup first**, then **Conviso Platform**.
 
 You need:
 
-- [Azure DevOps ALM integration](./azure-devops.md) connected (OAuth), with repositories imported as assets.
-- The Microsoft account that connected the integration has **Edit subscriptions** on each Azure **project** you scan (Service Hooks for merged pull requests). Consent in Microsoft Entra is not enough — see **[Service hook permissions](./azure-devops.md#service-hook-permissions)**.
+- An [Azure DevOps connection](./azure-devops.md), with OAuth or a [service principal](./azure-devops-service-principal.md), with repositories imported as assets.
+- The identity that connected it (the Microsoft account, or the service principal's application) has **Edit subscriptions** on each Azure **project** you scan (Service Hooks for merged pull requests). Consent in Microsoft Entra is not enough — see **[Service hook permissions](./azure-devops.md#service-hook-permissions)**.
 - At least one application repository **imported as an asset** and **enabled**.
-- A dedicated orchestrator repository (or an empty repo you will use only for this).
+- A dedicated orchestrator repository (or an empty repo you will use only for this), in an Azure DevOps organization of the connection's Microsoft Entra tenant.
 - Permission to create pipelines and set **pipeline variables** on the orchestrator.
 - A **Conviso API key** for the same environment you will scan against (production or staging). Its profile needs **Integrations → Manage** and **Write results to the platform**; an Admin has both. See [Required permissions](../security-scans/conviso-ast/conviso-ast.md#required-permissions).
 
@@ -91,7 +101,7 @@ Conviso compares the merged PR’s **destination branch** to:
 
 ### Step 1 – Create the orchestrator repository
 
-1. Create an Azure DevOps repository (recommended name: `conviso-ast-orchestrator`).
+1. Create an Azure DevOps repository (recommended name: `conviso-ast-orchestrator`) in an organization of the connection's tenant.
 2. Choose the branch that will contain the YAML (almost always **`main`**). That value is what you will set as **Ref** in Conviso.
 
 ### Step 2 – Add `azure-pipelines.yml`
@@ -351,7 +361,7 @@ Use the API key for the same Conviso environment as the Platform you configured 
 You may add `CONVISO_COMPANY_ID` on the same **Variables** screen. The job uses it only when the `company_id` parameter is empty (typical for a manual **Run pipeline**). When Conviso dispatches after a merge, it sends `company_id`, so this fallback is not required for Platform-triggered runs.
 :::
 
-Do **not** add an Azure DevOps PAT for clone. The job calls `conviso-ast-repository-token --provider azure_devops`, and the Platform returns the integration’s OAuth credential for that run.
+Do **not** add an Azure DevOps PAT for clone. The job calls `conviso-ast-repository-token --provider azure_devops`, and the Platform returns the access token of the Azure DevOps connection that owns the repository for that run.
 
 *Pipeline variable `CONVISO_API_KEY` under Edit → Variables (not Library).*
 
@@ -363,13 +373,13 @@ Do **not** add an Azure DevOps PAT for clone. The job calls `conviso-ast-reposit
 
 ### Step 5 – Configure the orchestrator
 
-1. Open **DevSecOps → Scan Setup** and click the Azure DevOps row, or click **New setup** and choose Azure DevOps if it has no setup yet. See [Scan Setup](../security-scans/scan-setup.md).
+1. Open **DevSecOps → Scan Setup** and click the row of the Azure DevOps connection that owns the repositories, or click **New setup** and choose that connection if it has no setup yet. A connection is named by its first organization, for example `fabrikam +2`. See [Scan Setup](../security-scans/scan-setup.md).
 2. Turn **Conviso AST Scans** **on**. In a new setup, this is the **Orchestrator** step. On the setup page, the gear of the **Conviso AST Scans** card opens the same fields.
 3. Fill:
 
 | Field | What to enter | Where to find it |
 | --- | --- | --- |
-| **Organization** | Azure DevOps organization, e.g. `my-org` | First path segment of `https://dev.azure.com/my-org/...` |
+| **Organization** | Azure DevOps organization of the orchestrator, e.g. `my-org`. It must be in the connection's tenant | First path segment of `https://dev.azure.com/my-org/...` |
 | **Project** | Project that contains the orchestrator pipeline | Second path segment of the same URL |
 | **Pipeline ID** | The number from Step 3, e.g. `42` | `definitionId=` in the pipeline URL |
 | **Orchestrator branch** | Branch holding the YAML — usually `main` | Same branch from Step 1. Conviso prefixes plain values with `refs/heads/`; a tag must be written as `refs/tags/<tag>` |
@@ -400,7 +410,7 @@ Do **not** add an Azure DevOps PAT for clone. The job calls `conviso-ast-reposit
 |-------|----------|
 | Variable | `CONVISO_API_KEY` exists as a **secret pipeline variable** on the orchestrator |
 | Path | `azure-pipelines.yml` is on the **Ref** branch |
-| Scan Setup | **Organization**, **Project**, **Pipeline ID**, and **Orchestrator branch** saved; **Conviso AST Scans** on; the setup reads **Active** |
+| Scan Setup | In the setup of the connection that owns the repository: **Organization**, **Project**, **Pipeline ID**, and **Orchestrator branch** saved; **Conviso AST Scans** on; the setup reads **Active** |
 | Asset | Target repo imported, enabled; merge target branch matches mapping or Ref |
 | After merge | New pipeline run on the orchestrator; findings (or a clean result) on the asset |
 
@@ -412,8 +422,8 @@ Manual test (optional): on the orchestrator, **Run pipeline**. Set `repo_full_na
 
 | Symptom | Cause / fix |
 |---------|-------------|
-| Merge done, no pipeline | **Conviso AST Scans** off in Scan Setup; organization/project/pipeline ID incomplete (the setup reads **Needs attention**); asset disabled or not imported; PR destination ≠ asset branch / Ref; connecting user lacks **Edit subscriptions** so no Service Hook was registered ([details](./azure-devops.md#service-hook-permissions)) |
-| `Repository is not available for this API key` | Wrong environment (`CONVISO_API_KEY` vs `api_url`); Azure integration not authorized; asset not imported/enabled for that company |
+| Merge done, no pipeline | **Conviso AST Scans** off in Scan Setup; organization/project/pipeline ID incomplete (the setup reads **Needs attention**); the repository belongs to another Azure DevOps connection, whose setup has no orchestrator (each connection needs its own); asset disabled or not imported; PR destination ≠ asset branch / Ref; connecting user lacks **Edit subscriptions** so no Service Hook was registered ([details](./azure-devops.md#service-hook-permissions)) |
+| `Repository is not available for this API key` | Wrong environment (`CONVISO_API_KEY` vs `api_url`); the Azure DevOps connection that owns the repository is not authorized (reconnect it); asset not imported/enabled for that company |
 | Unreadable / HTML response from Platform | Use the production API host (`https://api.conviso.io`). The template remaps `https://app.conviso.io` automatically |
 | `exec .../node16/bin/node: no such file` (or node24) on first script step | Job-level `container:` with the Alpine image. Use the template above (`docker run` on the host) — do not wrap the job in `container:` |
 | Initialize containers / `docker exec` fails | Same cause: remove job-level `container:` and follow the `docker run` template |
