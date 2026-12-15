@@ -150,7 +150,7 @@ The examples below reflect the current usage examples documented in the CLI repo
 The currently available command groups and actions are:
 
 * `projects`: `list`, `requirements`, `create`, `update`, `status`, `delete`
-* `assets`: `list`, `create`, `update`, `delete`
+* `assets`: `list`, `create`, `update`, `delete`, `add-teams`
 * `requirements`: `list`, `project`, `activities`, `create`, `update`, `delete`
 * `tasks`: `create`, `list`, `run`
 * `tasks approvals`: `list`, `clear`, `remove`
@@ -266,6 +266,20 @@ cvs assets delete \
   --ids 321,322 \
   --force
 ```
+
+Add one or more teams to assets:
+
+```bash
+cvs assets add-teams \
+  --company-id 443 \
+  --team-ids 10,20,30 \
+  --asset-ids 321,322 \
+  --preview-only
+```
+
+The command preserves existing team associations and adds only the requested teams that are not already associated. After reviewing the preview, run the command again without `--preview-only` and confirm the prompt, or use `--force` in automation.
+
+For a large set of assets, provide a text file with one asset ID per line using `--asset-ids-file assets.txt`. To apply the association to every asset in a company, use `--all-assets`; it still performs a dry-run before asking for confirmation.
 
 ### Requirements
 
