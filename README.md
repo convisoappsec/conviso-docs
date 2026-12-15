@@ -53,4 +53,4 @@ The Conviso Platform documentation is licensed under the [MIT License](/LICENSE.
 
 ## And that's it!
 
-Thanks for all your contributions and efforts towards improving the Conviso Platform documentation. We thank you for being part of our community!
+Thank you for all your contributions and efforts towards improving the Conviso Platform documentation. We thank you for being part of our community!
