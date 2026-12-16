@@ -60,6 +60,8 @@ The **False Positive Analysis Agent Policies** policy allows you to enable **Fal
 
 </div>
 
+The **Risk acceptance expiry** policy lets you choose what happens to a vulnerability when its risk acceptance expires: it can leave **Risk Accepted** automatically and go to **Identified**, **In Progress** or **Awaiting Validation**. It is off by default. See [When a Risk Acceptance Expires](../vulnerability-management/workflow-status.md#when-a-risk-acceptance-expires).
+
 **Enhance your development lifecycle's security with the Conviso Platform. Join us today and foster a security-first culture!**
 
 ## Support
