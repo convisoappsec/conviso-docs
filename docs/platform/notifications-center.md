@@ -149,7 +149,9 @@ Two things worth knowing:
 * **The digest is personal.** Each recipient sees only the assets and vulnerabilities their
   access allows, so two people in the same company can receive different numbers.
 * **SLA crossings are reported once.** A vulnerability appears under Approaching once and
-  under Breached once, never repeatedly.
+  under Breached once, never repeatedly. The exception is a vulnerability whose SLA
+  [started over when its risk acceptance expired](../vulnerability-management/workflow-status.md#what-happens-to-the-sla):
+  it can be reported again for the new deadline.
 
 **Who receives it:** every active user with access to the company, whether granted directly
 or through a team, on the channels they left enabled.
