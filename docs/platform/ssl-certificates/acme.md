@@ -79,12 +79,13 @@ through this one key.
 4. Choose the **Expiration date**. One year is suggested.
 5. Pick at least one team in **Teams**, or turn on **Grant access to all company resources** under
    **Access Control**; the form requires one of them. This choice does not limit what ACME issues:
-   ACME is authorized by the key's profile, **SSL ACME Service**.
+   ACME is authorized by the key's profile, **Certificate Manager**.
 6. Click **Create key** and copy the token shown. It is shown only once. ACME starts using the new
    key right away.
 
-The key gets the **SSL ACME Service** profile, which allows reading and managing certificates and
-nothing else. Keep this profile on the key: with another profile, issuance fails.
+The key gets the [**Certificate Manager**](../user-management.md#certificate-manager) profile, which
+allows creating and managing certificates and nothing else. Keep this profile on the key: with
+another profile, issuance fails.
 
 ACME does not use the token: your servers keep the EAB of each server credential. The token gives
 access to the company's certificate REST API, so keep it as a secret or discard it.
@@ -99,10 +100,10 @@ is regenerated.
 
 ### Switch to Another Key {#switch-acme-key}
 
-**Switch key** lists every service API key of the company and marks which ones have the **SSL ACME
-Service** profile. Pick one that has the profile and is within its validity: every server credential
-moves to it, and nothing changes on the servers. Keys without the profile cannot be picked; change
-their profile under **Settings > API Keys** first, after checking that they are not used by another
+**Switch key** lists every service API key of the company and marks which ones have the
+**Certificate Manager** profile. Pick one that has the profile and is within its validity: every
+server credential moves to it, and nothing changes on the servers. Keys without the profile cannot be
+picked; change their profile under **Settings > API Keys** first, after checking that they are not used by another
 integration. Personal keys are not listed.
 
 The previous key is not revoked. It stays active under **Settings > API Keys**; revoke it there if

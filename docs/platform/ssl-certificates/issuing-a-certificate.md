@@ -15,7 +15,7 @@ publish the record that proves you control the domain.
 
 ## Prerequisites
 
-* The SSL Certificates module enabled for your account, and permission to create certificates. See
+* The SSL Certificates module enabled for your account, and permission to manage certificates. See
   [Before You Start](./ssl-certificates.md#before-you-start).
 * At least one credit with status **Available** for the product you want to issue. See
   [Certificate Credits](./ssl-certificates.md#certificate-credits).

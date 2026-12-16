@@ -120,15 +120,16 @@ The SSL Certificates module is **licensed separately** from the rest of the plat
 **Certificates** item does not appear under **Inventory > Assets**, the module is not enabled for
 your account — contact Conviso to have it enabled.
 
-Once the module is enabled, access is still controlled by your access profile. Four separate
-permissions exist for certificates, and they can be granted independently:
+Once the module is enabled, access is still controlled by your access profile. Two permissions exist
+for certificates:
 
-| Permission | Allows                                                                 |
-| ---------- | ---------------------------------------------------------------------- |
-| Read       | Viewing the certificate list, the detail page and the credits          |
-| Create     | Requesting credits and issuing new certificates                        |
-| Update     | Changing validation methods, revalidating, synchronizing and reissuing |
-| Delete     | Revoking a certificate and rejecting an issuance                       |
+| Permission | Allows                                                                                                                     |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| View       | Viewing the certificate list, the detail page and the credits, and downloading issued certificates                         |
+| Manage     | Requesting credits, issuing, changing validation methods, revalidating, synchronizing, reissuing and revoking certificates |
+
+The [Certificate Manager](../user-management.md#certificate-manager) profile has both permissions and
+no others.
 
 Ask your account administrator to review these on the access profile if you can see certificates
 but cannot act on them.
