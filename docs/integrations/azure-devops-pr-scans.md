@@ -25,10 +25,10 @@ When a developer creates or updates a PR, the platform detects the event and run
 
 Before enabling PR Scans, ensure that:
 
-1. Your **[Azure DevOps integration](./azure-devops.md)** is already configured and connected.
+1. The **[Azure DevOps connection](./azure-devops.md)** that owns the repositories is already configured and connected. A company has one connection per Microsoft Entra tenant, and PR scans are turned on for each connection.
 2. Repositories are imported and mapped as assets.
 3. You have permission to edit integration and scan settings in Conviso Platform.
-4. The Microsoft account that connected the integration has **Edit subscriptions** and **View subscriptions** on each Azure DevOps **project** you scan. Conviso registers Service Hooks on the project to receive pull request events. Accepting the Microsoft OAuth consent screen does **not** grant this. By default only **Project Administrators** have it. See **[Service hook permissions](./azure-devops.md#service-hook-permissions)**.
+4. The identity that connected that connection (the Microsoft account, or the [service principal](./azure-devops-service-principal.md)'s application) has **Edit subscriptions** and **View subscriptions** on each Azure DevOps **project** you scan. Conviso registers Service Hooks on the project to receive pull request events. Accepting the Microsoft OAuth consent screen does **not** grant this. By default only **Project Administrators** have it. See **[Service hook permissions](./azure-devops.md#service-hook-permissions)**.
 
 ---
 
@@ -37,7 +37,9 @@ Before enabling PR Scans, ensure that:
 ### Step 1 - Open the Azure DevOps setup
 
 1. Go to **DevSecOps → Scan Setup** in Conviso Platform.
-2. Click the Azure DevOps row, or click **New setup** and choose Azure DevOps if it has no setup yet. See [Scan Setup](../security-scans/scan-setup.md).
+2. Click the row of the Azure DevOps connection that owns the repositories, or click **New setup** and choose that connection if it has no setup yet. A connection is named by its first organization, for example `fabrikam +2`. See [Scan Setup](../security-scans/scan-setup.md).
+
+With connections in more than one tenant, repeat these steps for each connection whose pull requests you want scanned.
 
 ### Step 2 - Turn on PR Scans
 
@@ -47,10 +49,10 @@ Before enabling PR Scans, ensure that:
 ### Step 3 - Validate Repository Mapping
 
 Ensure the target repositories are present and enabled in the setup's **Repositories** card.  
-PR scans only run for repositories that are part of the integration scope.
+PR scans only run for repositories of that connection.
 
 :::info
-Turning **Conviso PR Scans** on does not register Azure Service Hooks. Those are created when the integration can edit subscriptions on the project. If the connecting user lacks that permission, the toggle stays on in Conviso and Azure never notifies the platform.
+Turning **Conviso PR Scans** on does not register Azure Service Hooks. Those are created when the connection can edit subscriptions on the project. If the connecting user lacks that permission, the toggle stays on in Conviso and Azure never notifies the platform.
 
 After hooks exist, changes take effect for new PRs and new commits pushed to existing PRs.
 :::
@@ -105,16 +107,16 @@ For orchestrator setup, see **[Azure DevOps AST Orchestrator](./azure-devops-ast
 
 Check:
 
-1. **Conviso PR Scans** is on in the Azure DevOps setup, and **Target branches** matches the PR's target branch.
-2. The repository is authorized/imported in Azure DevOps integration.
-3. The connecting account has **Edit subscriptions** on that Azure **project**, and **Project settings** → **Service hooks** shows a Web Hook whose URL contains `/callback/azure-devops`. If assets imported but this list is empty, grant the permission and re-register hooks — see **[Service hook permissions](./azure-devops.md#service-hook-permissions)**.
+1. **Conviso PR Scans** is on in the setup of the Azure DevOps connection that owns the repository, and **Target branches** matches the PR's target branch. Each connection has its own switch.
+2. The repository is authorized/imported in that connection.
+3. The account that connected it has **Edit subscriptions** on that Azure **project**, and **Project settings** → **Service hooks** shows a Web Hook whose URL contains `/callback/azure-devops`. If assets imported but this list is empty, grant the permission and re-register hooks — see **[Service hook permissions](./azure-devops.md#service-hook-permissions)**.
 4. The PR event reached the platform and worker processing completed.
 
 ### Status or comment not updated
 
 Check:
 
-1. Integration credentials and permissions are still valid.
+1. The connection's credentials and permissions are still valid: use **Check connection** on its page.
 2. The repository remains enabled in the setup's **Repositories** card.
 3. There were no processing errors in background workers.
 
@@ -124,7 +126,7 @@ Check:
 
 If PR scans are not triggering or results look inconsistent, contact Conviso support with:
 
-- Integration ID
+- Integration ID, and the **Tenant** of the connection as the **Azure DevOps** page lists it
 - Repository full name
 - Pull Request number
 - Approximate event timestamp
