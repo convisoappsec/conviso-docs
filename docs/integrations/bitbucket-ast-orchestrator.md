@@ -267,4 +267,5 @@ Manual test (optional): on the orchestrator, **Run pipeline** → custom pipelin
 - [Bitbucket Integration (ALM)](./bitbucket.md)
 - [Scan Setup](../security-scans/scan-setup.md)
 - [Bitbucket Pipelines (per-repository CI)](./bitbucket-pipelines.md)
+- [Conviso AST Bitbucket Pipe](./bitbucket-pipelines.md#running-conviso-ast-with-the-bitbucket-pipe)
 - [Conviso AST](../security-scans/conviso-ast/conviso-ast.md)
