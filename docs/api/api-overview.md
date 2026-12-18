@@ -17,7 +17,7 @@ read and manage projects, assets, vulnerabilities, scans, and integrations.
 
 ## Start here
 
-1. Create an API key in **Security Feed → Generate API Key** and store it securely.
+1. Create an API key in **Settings > API Keys** and store it securely. See [Generate API Key](#generate-api-key).
 2. Send it in every request with the `x-api-key` header.
 3. Find the company or project scope required by your operation.
 4. Choose a workflow guide, then use the full schema reference only when you need additional fields or operations.
@@ -28,6 +28,21 @@ curl --request POST https://api.conviso.io/graphql \
   --header "content-type: application/json" \
   --data '{"query":"{ __typename }"}'
 ```
+
+## Generate API Key
+
+API keys are created and managed in **Settings > API Keys**.
+
+1. In the Conviso Platform, open **Settings > API Keys** and click **New API Key**.
+   Company administrators choose the type of key:
+   * **User API**: the key acts as you, with your profile and access in the company.
+   * **Service API**: a key of its own for pipelines and integrations, with the profile, teams, and access you give it. See [Service Account (CI/CD)](../platform/user-management.md#service-account-cicd).
+
+   Other users create a User API key.
+2. Fill in **Name** and **Expiration date**. **Description** is optional.
+3. For a Service API key, select a **Profile** and **Teams**, or set its access. The key needs at least one team or an access.
+4. Click **Create a new API Key**.
+5. Copy the key shown in the **API Key generated!** dialog and store it in a safe place. It is not shown again.
 
 ## Choose your next step
 

@@ -247,15 +247,15 @@ Restart or reload your client after adding the entry. The tabs use the **stdio**
 
 ## Prerequisites
 
-- **Conviso Platform API Key** — create it under **Profile > API Keys**.
+- **Conviso Platform API Key** — create it under **Settings > API Keys**. See [Generate API Key](../api/api-overview.md#generate-api-key).
 - An **MCP-compatible client**: Claude Desktop, Claude Code CLI, Cursor, or any client supporting MCP over stdio or HTTP.
 - **Node.js 20.10+** or Docker.
 
-Generate the key in the Conviso Platform under **Profile > API Keys** and copy it — you'll pass it to the server as the `CONVISO_API_KEY` value in the steps below.
+Generate the key in the Conviso Platform under **Settings > API Keys** and copy it — you'll pass it to the server as the `CONVISO_API_KEY` value in the steps below.
 
 <div style={{textAlign: 'center'}}>
 
-![Create a Conviso API Key under Profile > API Keys](../../static/img/mcp/apikey.png)
+![Create a Conviso API Key under Settings > API Keys](../../static/img/mcp/apikey.png)
 
 </div>
 

@@ -78,7 +78,7 @@ The response will be a list ordered from 1 to the total number of pages you've o
 
 Please make sure to replace the following details with your own:
 
-**CONVISO_API_KEY:** Generate your ```x-api-key``` by following the instructions provided [here](/docs/platform/security-feed.md#generate-api-key).
+**CONVISO_API_KEY:** Generate your ```x-api-key``` by following the instructions provided [here](../api/api-overview.md#generate-api-key).
 
 <!--**COMPANY_ID:** Obtain your company id by navigating to the "Companies" section under "Settings" in the Conviso Platform.-->
 
