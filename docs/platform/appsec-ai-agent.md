@@ -30,6 +30,12 @@ Check out and try the available AI capabilities in your security workflow.
 
 The **AppSec AI Agent** is the home of the Conviso Platform: after you log in, the platform opens on the agent page. You can return to it at any time through **AI Agent**, the first item of the left menu.
 
+<div style={{textAlign: 'center'}}>
+
+![AppSec AI Agent](../../static/img/platform/appsec-ai-agent-home.png "The AppSec AI Agent page, the platform home.")
+
+</div>
+
 On the agent page, type your question in the message field or start from one of the **Suggested for you** prompts. Click **New conversation** to start over.
 
 From any other page, you can ask the agent without leaving it, through the search field at the top of the platform (**Search or ask the AI Agent**):

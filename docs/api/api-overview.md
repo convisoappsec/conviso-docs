@@ -33,6 +33,12 @@ curl --request POST https://api.conviso.io/graphql \
 
 API keys are created and managed in **Settings > API Keys**.
 
+<div style={{textAlign: 'center'}}>
+
+![API Keys](../../static/img/platform/api-keys.png "Settings > API Keys, with the New API Key menu open.")
+
+</div>
+
 1. In the Conviso Platform, open **Settings > API Keys** and click **New API Key**.
    Company administrators choose the type of key:
    * **User API**: the key acts as you, with your profile and access in the company.
