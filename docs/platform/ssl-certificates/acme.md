@@ -42,7 +42,8 @@ domain for every order that follows.
   pre-validation also covers OV). See [Organization Pre-Validation](./organization-pre-validation.md).
 * Access to create records in the DNS of the domain.
 * Two-factor authentication enabled on your user account (or sign-in through your company's SSO)
-  to create server credentials and edit their domains. See [Connect a Server](#connect-a-server).
+  to create server credentials, edit their domains and switch their pre-validation. See
+  [Connect a Server](#connect-a-server).
 * An ACME client that supports External Account Binding (EAB), such as certbot or cert-manager.
 
 ## The ACME Page {#the-acme-page}
@@ -228,8 +229,10 @@ and switch off each of them on its own.
    the product. The product decides the certificate type; each issuance spends one credit of it.
    Connecting a server needs a usable ACME API key; see [The ACME API Key](#acme-api-key).
 3. **Organization** (OV and EV products only): choose the pre-validated organization whose details
-   go into the certificates. Only active pre-validations that cover the product are listed. The
-   server credential stays on the pre-validation chosen here until you switch it. See
+   go into the certificates. The list offers one active pre-validation per organization among
+   those that cover the product: for an OV product, an OV one before an EV one, and then the one
+   that stays active longest. The server credential stays on the pre-validation chosen here until
+   you switch it. See
    [OV and EV Through ACME](#ov-ev).
 4. **Domains:** optionally limit the domains this server may order. With none selected,
    it covers every verified domain of the company, including domains verified later. You can
@@ -239,7 +242,7 @@ and switch off each of them on its own.
    every company: `https://api.app.conviso.io/acme/directory`.
 
 :::info Two-factor sign-in
-To create a server credential, edit its domains or generate an EAB, your user account must have
+To create a server credential, edit its domains, switch its pre-validation or generate an EAB, your user account must have
 two-factor authentication enabled, or you must sign in through your company's SSO. Without it, the
 platform refuses the request with "Managing ACME credentials and EABs requires signing in to the
 portal with two-factor authentication". Requests made with an API key cannot do it either. Company administrators are notified each time an EAB is generated.
@@ -449,7 +452,9 @@ the **Last issuance**. Click the active accounts count to see the accounts. The 
 * **Edit domains:** change which domains the server may order. Renewals for domains removed from
   the list are refused from the next order on.
 * **Switch pre-validation** (OV and EV only): choose another active pre-validation that covers the
-  product, of the same organization or of another one. It can be done while the current one is
+  product, of the same organization or of another one. The list follows the same rule as the
+  **Organization** step, without the current one, and switching needs the same
+  [two-factor sign-in](#connect-a-server). It can be done while the current one is
   still active. It applies from the server's next order: new certificates are issued with the chosen
   organization. Certificates already issued and their renewals keep the organization they have, and
   the EABs, accounts and connected servers stay as they are.
