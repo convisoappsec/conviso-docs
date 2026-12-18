@@ -77,7 +77,6 @@ module.exports = {
               ],
             },
             'posture-management/vulnerability-kpi',
-            'posture-management/security-champions-metrics',
             'posture-management/aspm-coverage',
             'posture-management/application-metrics',
           ],
@@ -201,7 +200,6 @@ module.exports = {
           type: "category",
           label: "Platform User Guide",
           items: [
-            'platform/security-feed',
             'platform/dashboard',
             'platform/vulnerabilities',
             'platform/projects',

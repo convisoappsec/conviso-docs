@@ -22,13 +22,12 @@ In the left menu, click on **Dashboard**:
 
 ## Available Dashboards
 
-The platform currently provides five dashboard views:
+The platform provides these dashboard views:
 
 1. [Risk and Posture Management](../posture-management/posture.md)
 2. [Vulnerability KPI](../posture-management/vulnerability-kpi.md)
-3. [Security Champions Metrics](../posture-management/security-champions-metrics.md)
-4. [ASPM Coverage](../posture-management/aspm-coverage.md)
-5. [Application Metrics](../posture-management/application-metrics.md)
+3. [ASPM Coverage](../posture-management/aspm-coverage.md)
+4. [Application Metrics](../posture-management/application-metrics.md)
 
 Use these pages when you need detailed guidance about what each dashboard shows and how to interpret the charts.
 
