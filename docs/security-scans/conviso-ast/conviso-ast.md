@@ -141,7 +141,7 @@ Use `:latest` for day-to-day scanning. Pin an explicit release tag only when you
 
 ## Authentication
 
-Conviso AST authenticates to the Platform with an **API Key**. Generate it from the Conviso Platform (**Security Feed → Quick Actions → Generate API Key**) as described in [Generate API Key](../../api/api-overview#generate-api-key), then expose it to the `conviso` command:
+Conviso AST authenticates to the Platform with an **API Key**. Generate it in the Conviso Platform under **Settings > API Keys** as described in [Generate API Key](../../api/api-overview#generate-api-key), then expose it to the `conviso` command:
 
 ```bash
 export CONVISO_API_KEY="<your_api_key>"

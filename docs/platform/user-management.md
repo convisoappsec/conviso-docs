@@ -157,7 +157,7 @@ For example, you can create a team called Squad A, associate to it a Profile and
 ## Usage
 
 ### Inviting a User
-You can invite a user from the Security Feed or through the **Settings>Users** option within the left menu.
+You can invite a user through the **Settings > Users** option within the left menu.
 From there you need to provide the email or emails (comma-separated), select a Profile and define the Access that User will have.
 
 ### Creating a Profile

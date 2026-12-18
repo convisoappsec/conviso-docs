@@ -78,7 +78,7 @@ At the right corner of pipeline editing screen, there is a menu with **Steps**, 
 
 1. Click **Variables**, then **Add Variable**;
 2. At **Key** field, input the variable name: ```CONVISO_API_KEY``` ;
-3. At **Value** field, paste the Conviso Platform API key value. To generate a key, follow this [guide](../platform/security-feed#generate-api-key).
+3. At **Value** field, paste the Conviso Platform API key value. To generate a key, follow this [guide](../api/api-overview.md#generate-api-key).
 4. After pasting the API key at the **Value** field, you will notice a padlock with the **Encrypt** option. Click the **Encrypt** option and confirm.
 
 ### Account Variables Setup
@@ -90,7 +90,7 @@ To create global variables, the user must have account administrator privileges.
 3. Click **Add Shared Value**. If you already have other contexts, click **Add Configuration Context**;
 4. Select **Shared Secret** option and label it as **Conviso**;
 5. At the **Key** field, input the variable name: ```CONVISO_API_KEY``` ;
-6. At the **Value** field, paste the Conviso Platform API key value. To generate a key, follow this [guide];
+6. At the **Value** field, paste the Conviso Platform API key value. To generate a key, follow this [guide](../api/api-overview.md#generate-api-key);
 7. Click **Add variable** and then **Save**.
 
 It is also necessary to import the variable context created above, labeled **Conviso** in each pipeline that will be used. To accomplish that, use the guidelines that follow:

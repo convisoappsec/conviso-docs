@@ -31,7 +31,7 @@ Use **MCP** when you need fast, interactive access to live data. Use **Skills** 
 
 ## Prerequisites
 
-- **Conviso Platform API Key** — create under **Profile > API Keys**.
+- **Conviso Platform API Key** — create under **Settings > API Keys**. See [Generate API Key](../api/api-overview.md#generate-api-key).
 - **`conviso-cli`** installed and accessible in your shell.
 - Environment variables: `CONVISO_API_KEY` (required), `CONVISO_API_URL` (optional, for non-default environments).
 - An LLM agent capable of running shell commands (e.g., Claude Code CLI with `Bash` tool enabled).

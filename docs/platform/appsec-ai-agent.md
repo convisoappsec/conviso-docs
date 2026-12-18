@@ -27,22 +27,23 @@ Check out and try the available AI capabilities in your security workflow.
 **Enhance your development lifecycle's security with the Conviso Platform. Join us today and foster a security-first culture!**
 
 ## Usage
-The **AI Capabilities** are available at the top of the Conviso Platform interface, identified by the highlighted icon next to the search field:
+
+The **AppSec AI Agent** is the home of the Conviso Platform: after you log in, the platform opens on the agent page. You can return to it at any time through **AI Agent**, the first item of the left menu.
 
 <div style={{textAlign: 'center'}}>
 
-![img](../../static/img/platform/appsec-ai-agent-01.png "AI Capabilities")
+![AppSec AI Agent](../../static/img/platform/appsec-ai-agent-home.png "The AppSec AI Agent page, the platform home.")
 
 </div>
 
-1. Log in to Conviso Platform;
-2. Locate the **"AppSec AI Agent"** button in the upper header;
-3. Click the button to open the AI assistant.
+On the agent page, type your question in the message field or start from one of the **Suggested for you** prompts. Click **New conversation** to start over.
 
-![img](../../static/img/platform/appsec-ai-agent-02.png "AI Capabilities")
+From any other page, you can ask the agent without leaving it, through the search field at the top of the platform (**Search or ask the AI Agent**):
 
-The AI assistant will open on the right side of the browser, allowing interaction with Conviso Platform. For better visualization, you can expand the panel by clicking the button with two arrows located in the upper right corner.
-To hide the AI assistant, simply click the **"AppSec AI Agent"** button again.
+1. Type your question in the search field;
+2. Select **Ask the AI Agent: "your question"**.
+
+The agent opens in a side panel and answers there. With the search field empty, the first option opens the panel: **Ask the AI Agent**, or **Continue conversation** when a conversation is in progress. In the panel, **New conversation** starts over and **Open in full page** moves the conversation to the agent page.
 
 ## Support
 
