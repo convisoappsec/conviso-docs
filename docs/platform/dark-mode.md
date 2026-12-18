@@ -24,23 +24,21 @@ By following this guide, you will be able to enable or disable Dark Mode on the 
 
 ## Prerequisites
 
-To manage your theme preferences, you must be logged into the [Conviso Platform](http://conviso.docker.localhost/spa/security-feed).
+To manage your theme preferences, you must be logged into the [Conviso Platform](https://app.conviso.io).
 
 ## Steps
 
-1. Locate the **gear icon (Settings)** in the top navigation bar, situated in the top right section next to the notifications and profile icons.
+1. In the top bar of the platform, locate the **moon icon**, between the notifications bell and your profile. Hovering over it shows **Dark mode**.
 
-2. Click the icon to open the settings dropdown menu.
+![img](/img/platform/dark-mode-01.png "The Dark mode button in the top bar.")
 
-3. Locate the **Dark mode** option at the bottom of the list.
+2. Click the icon to switch the platform to the dark theme.
 
-![img](/img/platform/dark-mode-01.png "Step 2: Settings menu with the Dark mode toggle visible.")
-
-4. Use the **toggle switch** next to the "Dark mode" text to enable or disable the feature.
+3. To go back to the light theme, click the same icon, now a **sun** (**Light mode**).
 
 ## Validation
 
-After toggling the switch, you should observe the following:
+After clicking the icon, you should observe the following:
 
 - The platform's theme immediately switches to a dark grey and blue color scheme (if enabled) or reverts to a standard light theme (if disabled).
 - The setting is persistent across different pages of the platform and remains active after a page refresh.
@@ -49,7 +47,7 @@ After toggling the switch, you should observe the following:
 
 ## Troubleshooting
 
-If the Dark Mode theme does not apply immediately after toggling the switch, try refreshing your browser page.
+If the Dark Mode theme does not apply immediately after clicking the icon, try refreshing your browser page.
 
 ---
 
