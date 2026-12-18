@@ -30,7 +30,7 @@ There are more resources to come in the [following releases](/releases) so you c
 #### Default Profiles
 Default profiles are maintained by Conviso and available to every company. They can't be edited or deleted. To adjust one to your needs, [create a custom profile that starts from it](#creating-a-profile).
 
-On the Platform, there are 8 default profiles:
+On the Platform, there are 9 default profiles:
 
 | Profile | Use it for |
 | --- | --- |
@@ -42,6 +42,7 @@ On the Platform, there are 8 default profiles:
 | [AppSec Manager](#appsec-manager) | Running the AppSec program: accepting risk, requirements, compliance and threat modeling. |
 | [Business Owner](#business-owner) | Business people who decide whether to accept the risk of their assets' vulnerabilities. |
 | [Service Account (CI/CD)](#service-account-cicd) | Service API keys used by CI/CD pipelines. |
+| [Certificate Manager](#certificate-manager) | Creating and managing SSL/TLS certificates, including the service API key used by ACME. |
 
 A profile defines what a user can do. Which assets they can do it on is set by the Access of the user, team, or API key. Some modules also depend on your company's plan: a profile with AI Pentest permissions only reaches AI Pentest if the plan includes it.
 
@@ -53,7 +54,7 @@ When your plan includes Conviso AST, profiles have a **Conviso AST** section wit
 | **Run** | Running [Conviso AST](../security-scans/conviso-ast/conviso-ast.md) in Dry-Run mode, which sends nothing to the Platform. |
 | **Write results to the platform** | Running Conviso AST and sending its results to the Platform. It turns **Run** on with it, and turning **Run** off turns it off. |
 
-Every default profile has **Run**. **Write results to the platform** is on for Admin and Service Account (CI/CD), and an Admin can always run Conviso AST and send its results. A profile created from scratch starts with **Run** on and **Write results to the platform** off; one started from another profile copies its permissions.
+Every default profile has **Run**, except Certificate Manager. **Write results to the platform** is on for Admin and Service Account (CI/CD), and an Admin can always run Conviso AST and send its results. A profile created from scratch starts with **Run** on and **Write results to the platform** off; one started from another profile copies its permissions.
 
 #### Developer Profile
 Profile Developer was created with the aim of streamlining the platform for software engineers, so that they only have access to what is relevant to their work. Permissions:
@@ -126,6 +127,25 @@ The Service Account (CI/CD) profile is for Service API keys used by CI/CD pipeli
 - Send scan results to the Platform, including [Conviso AST](#conviso-ast-permissions) results.
 
 To use it, an Admin creates the key in **Settings > API Keys > New API Key > Service API** and selects this profile. The key only reaches the assets in its Access.
+
+#### Certificate Manager
+The Certificate Manager profile gives full access to creating and managing [SSL certificates](./ssl-certificates/ssl-certificates.md), and to nothing else. Permissions:
+
+- View certificates and credits, and download issued certificates;
+- Request credits and issue certificates;
+- Validate domains, and reissue and revoke certificates;
+- Manage organization pre-validations;
+- Manage the domains and server credentials of [ACME](./ssl-certificates/acme.md).
+
+It is also the profile of the service API key that ACME issues certificates through. See [The ACME API Key](./ssl-certificates/acme.md#acme-api-key).
+
+On its own, the Certificate Manager can't:
+
+- Link a certificate to an FQDN, which also requires permission to edit the asset;
+- Add a domain to ACME that is not in Assets yet, which also requires permission to create assets;
+- Select, create, regenerate, or switch the ACME API key, which only an Admin can do.
+
+The profile only has effect if the SSL Certificates module is enabled for your company.
 
 ### About Teams
 You can create Teams to represent different types of users within your organization.

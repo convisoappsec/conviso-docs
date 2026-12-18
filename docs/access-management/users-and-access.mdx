@@ -48,6 +48,7 @@ Default profiles are maintained by Conviso and cannot be edited or deleted. Choo
 | **AppSec Manager** | People who run the AppSec program, including risk acceptance, requirements, compliance, and threat modeling. |
 | **Business Owner** | Asset owners who need visibility and can make risk-acceptance decisions. |
 | **Service Account (CI/CD)** | API keys used by automation such as CI/CD pipelines and Conviso CLI. |
+| **Certificate Manager** | People who create and manage SSL/TLS certificates, and the service API key used by ACME. |
 
 ### Create a custom profile
 
@@ -126,6 +127,8 @@ Use a service account API key for CI/CD and other non-human integrations. Do not
 2. Select the **Service Account (CI/CD)** profile.
 3. Grant only the access scope required by the pipeline.
 4. Store the key in your CI/CD secret manager and rotate it according to your organization's policy.
+
+For ACME certificate automation, the key uses the **Certificate Manager** profile instead. Create it from the ACME page, as described in <Link to="/platform/ssl-certificates/acme#acme-api-key">The ACME API Key</Link>.
 
 The profile determines what the integration can do; its access limits which assets it reaches. For scan automation, confirm that the profile has the permissions needed to run scans and, when applicable, write results to the platform.
 
