@@ -453,7 +453,7 @@ Conviso can also start the scans, with the orchestrator. If your own pipeline al
 
 This requires a [Scan Setup](../security-scans/scan-setup.md), and:
 
-- At least one folder registered **through a connection**. From then on, every registered folder is scanned, whichever way it was registered. While the folders were registered only by URL or from the pipeline, nothing is scanned on merge, and **Run AST** is off.
+- At least one folder registered **through a connection**. From then on, every registered folder is scanned, including the ones registered by URL or from the pipeline. Until then, nothing is scanned on merge, and **Run AST** is off.
 - Conviso AST 4.2.0 or newer in the orchestrator pipeline. If you changed the orchestrator to set an asset id, remove it.
 
 | Action | What is scanned |
@@ -462,6 +462,16 @@ This requires a [Scan Setup](../security-scans/scan-setup.md), and:
 | **Run AST** on the asset of a folder | Only that folder |
 
 The code outside the registered folders is not scanned here either.
+
+Whether **Run AST** is available on the asset of a folder depends on the connection and on the setup. When it is off, the tooltip of the button shows the reason:
+
+| Situation | **Run AST** |
+| :--- | :--- |
+| No folder of the repository was registered through a connection | Off: "On-demand scans of a declared monorepo run on a folder, once monorepo scanning is enabled and the repository is linked to a GitHub, GitLab, Azure DevOps or Bitbucket integration." |
+| At least one folder was registered through a connection, but the Scan Setup has no orchestrator yet | Off: "The AST orchestrator is not configured for this integration" |
+| At least one folder was registered through a connection, and the Scan Setup is ready | Scans only that folder |
+
+For the other reasons, see [Why a run is refused](../security-scans/scan-configs/running-scans.md#why-a-run-is-refused).
 
 ## Pull request scans
 
@@ -487,7 +497,7 @@ Pull request scans of monorepos are turned on separately. Ask your account manag
 - A new finding outside every registered folder, such as in `infra/`, counts for **every** registered folder, because no asset would answer for it otherwise. It shows on the pull request, and is not added to any asset.
 - If no registered folder was changed and there is no new finding outside them, the check passes with **No asset affected**.
 
-At least one folder must be registered **through a connection**. From then on, every registered folder is evaluated, whichever way it was registered. See [Pull Request Scanning](../security-scans/pull-requests/pull-requests.md).
+At least one folder must be registered **through a connection**. From then on, every registered folder is covered, including the ones registered by URL or from the pipeline. See [Pull Request Scanning](../security-scans/pull-requests/pull-requests.md).
 
 {/* monorepo-pr-scans on: end */}
 
@@ -602,6 +612,7 @@ Deleting takes some time to finish, because the findings are deleted first.
 | Another monorepo registration of this company is running. | Wait a moment and try again with the same folders. |
 | Another change to your company's monorepos is running, so no asset was archived. | Wait a moment and try again. |
 | On-demand scans of a declared monorepo run on a folder, once monorepo scanning is enabled and the repository is linked to a GitHub, GitLab, Azure DevOps or Bitbucket integration. | **Run AST** is off, usually because no folder was registered through a connection. Register one new folder [through a connection](#through-a-connection). |
+| The AST orchestrator is not configured for this integration | **Run AST** is off because the Scan Setup of the connection has no orchestrator yet. Fill in the orchestrator fields. See [Scan Setup](../security-scans/scan-setup.md). |
 | this repository is declared as a monorepo: inform the folder of the asset (subprojectPath) | You are adding a scanner project without a folder. Fill in **Folder**, or the folder field of the sync step. |
 | this repository is declared as a monorepo: merging assets into a monorepo is not supported | Keep the assets separate. |
 | At least one asset was not unarchived: it would be at the root of a monorepo, where only folders have assets. | That asset is of the whole repository. Keep it archived. |
