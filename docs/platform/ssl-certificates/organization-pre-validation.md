@@ -182,6 +182,10 @@ validation starts over. The previous one stays in the list as it was; an active 
 offered at issuance until it expires. Use it to have a new pre-validation ready before the current
 one expires.
 
+ACME server credentials do not move to the new pre-validation on their own: once it is active, use
+**Switch pre-validation** on each of them. See
+[Managing Server Credentials](./acme.md#managing-server-credentials).
+
 The option is not offered while the organization has another pre-validation of the same type in
 progress.
 

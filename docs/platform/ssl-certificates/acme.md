@@ -42,7 +42,8 @@ domain for every order that follows.
   pre-validation also covers OV). See [Organization Pre-Validation](./organization-pre-validation.md).
 * Access to create records in the DNS of the domain.
 * Two-factor authentication enabled on your user account (or sign-in through your company's SSO)
-  to create server credentials and edit their domains. See [Connect a Server](#connect-a-server).
+  to create server credentials, edit their domains and switch their pre-validation. See
+  [Connect a Server](#connect-a-server).
 * An ACME client that supports External Account Binding (EAB), such as certbot or cert-manager.
 
 ## The ACME Page {#the-acme-page}
@@ -227,9 +228,12 @@ and switch off each of them on its own.
 2. **Product:** name the credential (the hostname or the cluster, for example) and choose
    the product. The product decides the certificate type; each issuance spends one credit of it.
    Connecting a server needs a usable ACME API key; see [The ACME API Key](#acme-api-key).
-3. **Organization** (OV and EV products only): choose the organization whose details go into
-   the certificates. Only organizations with an active pre-validation that covers the product are
-   listed. See [OV and EV Through ACME](#ov-ev).
+3. **Organization** (OV and EV products only): choose the pre-validated organization whose details
+   go into the certificates. The list offers one active pre-validation per organization among
+   those that cover the product: for an OV product, an OV one before an EV one, and then the one
+   that stays active longest. The server credential stays on the pre-validation chosen here until
+   you switch it. See
+   [OV and EV Through ACME](#ov-ev).
 4. **Domains:** optionally limit the domains this server may order. With none selected,
    it covers every verified domain of the company, including domains verified later. You can
    change it later with **Edit domains**. Click **Generate key** to create the server credential.
@@ -238,7 +242,7 @@ and switch off each of them on its own.
    every company: `https://api.app.conviso.io/acme/directory`.
 
 :::info Two-factor sign-in
-To create a server credential, edit its domains or generate an EAB, your user account must have
+To create a server credential, edit its domains, switch its pre-validation or generate an EAB, your user account must have
 two-factor authentication enabled, or you must sign in through your company's SSO. Without it, the
 platform refuses the request with "Managing ACME credentials and EABs requires signing in to the
 portal with two-factor authentication". Requests made with an API key cannot do it either. Company administrators are notified each time an EAB is generated.
@@ -261,22 +265,29 @@ key warning, for the step-by-step setup.
 
 ### OV and EV Through ACME {#ov-ev}
 
-An OV or EV server credential keeps the organization chosen when it was created, not one specific
-pre-validation. Each order issues on the active pre-validation of that organization that covers the
-product: one of the same type first, then the one that lasts longest. When the organization gets a
-new pre-validation, it takes over once active, with nothing to change on the server credential. The
-order only needs domain control, through the CNAME of the domain, as for DV.
+An OV or EV server credential issues on one pre-validation: the one chosen when it was created, or
+the one it was switched to later. It never moves to another pre-validation on its own, not even a
+new one of the same organization. The **Organization** column of the list shows which one it is and
+until when it is active. The order only needs domain control, through the CNAME of the domain, as
+for DV.
 
 The organization in the certificate (name and address) is the one of the pre-validation. The client's
-CSR only needs the names, which is what certbot and cert-manager send. Renewals keep the organization of the certificate they renew, and each order, renewals
-included, needs the organization to have an active pre-validation at that moment.
+CSR only needs the names, which is what certbot and cert-manager send. Renewals keep the
+organization of the certificate they renew, and each order, renewals included, needs the
+pre-validation of the server credential to be active at that moment.
 
-Without an active pre-validation of the organization, the order is refused with `unauthorized` and
-the message `the organization pre-validation of this credential is not active`; nothing is bought
-and no credit is spent. The same happens when the pre-validation expires or is revoked while the
-client finishes the order. Request a new pre-validation (see
-[Requesting Again](./organization-pre-validation.md#requesting-again)) and run the client again
-once it is active.
+When that pre-validation is expired, rejected or revoked, the order is refused with `unauthorized`
+and a message that names the pre-validation (organization and CNPJ), its state, and asks you to
+choose another pre-validation for the server credential in the portal. Nothing is bought and no
+credit is spent. The same happens when the pre-validation expires or is revoked while the client
+finishes the order. The message only reaches the ACME client's log; the portal shows the
+pre-validation as expired (or its state) in the **Organization** column.
+
+To keep issuing, request a new pre-validation (see
+[Requesting Again](./organization-pre-validation.md#requesting-again)) and, once it is active,
+use **Switch pre-validation** on the server credential (see
+[Managing Server Credentials](#managing-server-credentials)). The connected servers need no change:
+run the client again, or wait for its next renewal.
 
 ### certbot {#certbot}
 
@@ -428,15 +439,28 @@ The accepted reasons are `unspecified`, `keycompromise`, `affiliationchanged`, `
 
 ## Managing Server Credentials {#managing-server-credentials}
 
-The **Server credentials** list shows, for each credential: the product, the domains it may
-order (**All domains** when not limited), the situation, the number of **Active accounts**, the
-number of **Unused EABs** and the **Last issuance**. Click the active accounts count to see the
-accounts. The actions of each row:
+The **Server credentials** list shows, for each credential: the product, the **Organization** (OV
+and EV only: the pre-validated organization, its CNPJ and whether the pre-validation is active,
+expires soon, or is expired, rejected or revoked), the domains it may order (**All domains** when
+not limited), the situation, the number of **Active accounts**, the number of **Unused EABs** and
+the **Last issuance**. Click the active accounts count to see the accounts. The actions of each row:
+
+![Server credentials list](../../../static/img/platform/ssl-certificates-acme-server-credentials.png "The Server credentials list: an OV and an EV credential, each with its pre-validated organization, CNPJ and how long the pre-validation stays active.")
 
 * **Generate new EAB:** a new key for a server that lost the previous one, or for a new
   installation.
 * **Edit domains:** change which domains the server may order. Renewals for domains removed from
   the list are refused from the next order on.
+* **Switch pre-validation** (OV and EV only): choose another active pre-validation that covers the
+  product, of the same organization or of another one. The list follows the same rule as the
+  **Organization** step, without the current one, and switching needs the same
+  [two-factor sign-in](#connect-a-server). It can be done while the current one is
+  still active. It applies from the server's next order: new certificates are issued with the chosen
+  organization. Certificates already issued and their renewals keep the organization they have, and
+  the EABs, accounts and connected servers stay as they are.
+
+  ![Switch pre-validation panel](../../../static/img/platform/ssl-certificates-acme-switch-prevalidation.png "Switch pre-validation on an SSL OV credential: the current pre-validation and the organization chosen to replace it.")
+
 * **Accounts:** each installation that registered with a key creates an ACME account. Deactivate an
   account to switch off one installation without touching the others. A deactivated account cannot
   be used again: to reconnect that installation, register a new ACME account, with a new account
