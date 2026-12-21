@@ -250,6 +250,20 @@ conviso vulnerability assert-security-rules --output gate-result.json
 
 The JSON file contains the same payload used by the CLI, which is useful for CI artifacts, downstream automation, or debugging large SCA advisories that are summarized in the terminal output.
 
+### Monorepos
+
+In a [monorepo](../platform/monorepo.md), each registered folder is an asset with its own Security Gate. At the root of the repository, the command evaluates every registered folder and prints one result for each:
+
+```text
+💬 Security gate by folder:
+   services/auth: FAIL
+   services/payments: PASS
+```
+
+If any folder fails, the command exits with a non-zero status. Use `--folder services/auth` to evaluate only that folder. With `--output`, the JSON file holds the overall status and a `folders` list with the result of each one. This requires Conviso AST 4.2.0 or newer.
+
+Do not set `CONVISO_ASSET_ID` at the root of a monorepo. See [Security Gate in a monorepo](../platform/monorepo.md#security-gate).
+
 ### Using YAML-based Configuration
 
 If you prefer to keep the rule in the repository, use:

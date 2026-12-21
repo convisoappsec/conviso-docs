@@ -139,6 +139,10 @@ docker pull convisoappsec/convisoast:latest
 Use `:latest` for day-to-day scanning. Pin an explicit release tag only when you need fully reproducible runs — and refresh it periodically, or the scan keeps running rules and engines that no longer match the ones the Platform ships.
 :::
 
+:::caution Monorepos require 4.2.0 or newer
+Once your company registers its first [monorepo](../../platform/monorepo.md), **every** pipeline of the company needs Conviso AST 4.2.0 or newer, including those of other repositories. Update the pinned tags first.
+:::
+
 ## Authentication
 
 Conviso AST authenticates to the Platform with an **API Key**. Generate it in the Conviso Platform under **Settings > API Keys** as described in [Generate API Key](../../api/api-overview#generate-api-key), then expose it to the `conviso` command:
@@ -210,6 +214,7 @@ Every scan command accepts the same set of options:
 | `-o`, `--output <file>` | Where to write the session result zip. | `output.zip` |
 | `--branch-name <name>` | Branch this scan covers. Overrides every automatic detection. | auto-detected |
 | `--asset-id <id>` | Report to this asset, bypassing repository lookup and asset creation (env: `CONVISO_ASSET_ID`). | auto |
+| `--folder <folder>` | In a [monorepo](../../platform/monorepo.md), scan only this folder, from the root of the repository. Repeat it for more folders. If the repository is not a monorepo yet, **it declares it as one**. Requires 4.2.0 or newer. | every registered folder |
 | `--asset-name <name>` | Report to the asset with this name (env: `CONVISO_ASSET_NAME`). **Deprecated** — see [Asset resolution](#asset-resolution). | — |
 | `--company-id <id>` | Company the scan reports to (env: `CONVISO_COMPANY_ID`). | from environment |
 | `--dry-run` | Run without writing to the Platform. See [Dry-Run mode](#dry-run-mode). | off |
@@ -233,6 +238,17 @@ The unified scan — runs SAST, SCA, IaC, SBOM, and secret analysis, then report
 ```bash
 conviso ast run
 ```
+
+At the root of a monorepo, it scans each registered folder into its own asset. See [Scan in your pipeline](../../platform/monorepo.md#scan-in-your-pipeline).
+
+The command does not fail because of findings. It exits with one of these codes:
+
+| Exit code | Meaning |
+| :--- | :--- |
+| `0` | The scan finished. |
+| `1` | The scan failed. In a monorepo, at least one folder failed or is no longer in the repository. |
+| `10` | The license policy or the package policy of the asset blocked at least one component. |
+| `11` | The licenses of at least one component could not be checked, and the policy is set to fail in that case. |
 
 ### `conviso sast run`
 
@@ -312,6 +328,7 @@ conviso vulnerability assert-security-rules
 | `-o`, `--output` | Write the gate result to a JSON file. |
 | `--branch-name` | Branch to evaluate. Defaults to the checked-out branch. |
 | `--asset-id`, `--company-id` | Target selection. |
+| `--folder` | In a [monorepo](../../platform/monorepo.md#security-gate), evaluate only this folder, from the root of the repository. Repeat it for more folders. By default, every registered folder is evaluated. |
 | `-r`, `--repository-dir` | Directory the asset is resolved from. Default: current directory. |
 
 ## Auto-closing resolved vulnerabilities
@@ -344,6 +361,8 @@ Conviso AST decides which asset receives the findings in this order:
 4. **Creation** — when no asset matches, one is created from the repository name.
 
 No manual configuration is required: run the scan from inside a directory with a valid Git remote.
+
+In a [monorepo](../../platform/monorepo.md), the folder counts too: the scan reports to the asset of the folder it runs in, and a scan at the root reports to the asset of each registered folder. At the root, do not set `--asset-id` or `CONVISO_ASSET_ID`.
 
 :::warning `--asset-name` is being discontinued
 `--asset-name` / `CONVISO_ASSET_NAME` will be removed. Every scan that uses it logs a deprecation
@@ -468,6 +487,12 @@ The repository URL belongs to an asset the API could not locate unambiguously. T
 
 **Cannot create the session directory**
 The scan writes its working directory inside the scanned path. Mount the path writable, or point `-r` / `--repository-dir` at a writable copy of the code.
+
+**`this company has a repository declared as a monorepo, which requires Conviso AST 4.2.0 or newer: update the Conviso AST this pipeline runs`**
+A repository of your company is a [monorepo](../../platform/monorepo.md), so every pipeline of the company needs 4.2.0 or newer, even when its own repository is not a monorepo. Update the image tag this pipeline uses.
+
+**`this asset is a folder of a repository declared as a monorepo, and scanning a folder alone requires Conviso AST 4.2.0 or newer: update the Conviso AST this pipeline runs`**
+Same cause: update the image tag this pipeline uses. For the other messages of a monorepo, see [Error messages](../../platform/monorepo.md#error-messages).
 
 **Outdated version**
 A pinned tag keeps the engines and detection rules frozen at that release. Pull `convisoappsec/convisoast:latest` to pick up the current ones.

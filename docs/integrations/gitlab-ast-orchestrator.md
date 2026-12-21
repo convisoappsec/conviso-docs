@@ -58,6 +58,10 @@ You need:
 - Permission to set **CI/CD variables** and create pipelines on the orchestrator (see [Pipeline variables policy](#pipeline-variables-policy)).
 - A **Conviso API key** for the same environment you will scan against (production or staging). Its profile needs **Integrations → Manage** and **Write results to the platform**; an Admin has both. See [Required permissions](../security-scans/conviso-ast/conviso-ast.md#required-permissions).
 
+:::info Monorepos
+To scan a [monorepo](../platform/monorepo.md#scans-on-merge-and-run-ast), the orchestrator needs Conviso AST **4.2.0 or newer**. The `latest` tag used in this guide already covers it once your runner pulls the image again. Do not write a fixed asset id in the pipeline: after a merge, Conviso sends none, so that every registered folder is scanned.
+:::
+
 | Term | Exact meaning |
 | --- | --- |
 | **Orchestrator project** | GitLab project that contains `.gitlab-ci.yml`. Conviso triggers this project only. |

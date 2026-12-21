@@ -144,6 +144,15 @@ A repository's own pattern, set in **Repositories**, wins over the setup:
 - **AST**: the repository's pattern, then **Branches that run the AST**, then the **Orchestrator branch**. With none of them, every branch runs.
 - **PR scans**: the repository's target pattern, then the setup's **Target branches**. With neither, GitHub scans every target branch, and the other ALMs use the branches that run the AST.
 
+### Monorepos
+
+In a [monorepo](../platform/monorepo.md), each registered folder is its own asset. When at least one of them was registered through this connection:
+
+- A merge scans every registered folder, in one run of the orchestrator.
+- **Run AST** on the asset of a folder scans only that folder.
+
+The orchestrator pipeline needs Conviso AST 4.2.0 or newer. See [Scans on merge and Run AST](../platform/monorepo.md#scans-on-merge-and-run-ast).
+
 ### Delete a setup
 
 **Delete setup** turns AST and PR scans off for the organization and clears its orchestrator and branch patterns. A GitHub organization with its own AST modules goes back to the company's modules.
@@ -161,4 +170,5 @@ Each ALM connection page in **Integrations** has a **Conviso scans in this organ
 - [GitHub AST Orchestrator](../integrations/github-ast-orchestrator.md), [GitLab AST Orchestrator](../integrations/gitlab-ast-orchestrator.md), [Azure DevOps AST Orchestrator](../integrations/azure-devops-ast-orchestrator.md), [Bitbucket AST Orchestrator](../integrations/bitbucket-ast-orchestrator.md)
 - [Automated PR Scanning for GitHub](../integrations/github-pr-scans.md) and [Azure DevOps PR Scans](../integrations/azure-devops-pr-scans.md)
 - [Pull Request Scanning](./pull-requests/pull-requests.md)
+- [Set up a monorepo](../platform/monorepo.md)
 - [Scan Configs](./scan-configs/scan-configs.md) and [AST Defaults](./scan-configs/ast-defaults.md)

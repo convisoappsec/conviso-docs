@@ -87,6 +87,20 @@ Once the scan is complete (typically within a few minutes), the status check wil
 - **❌ Failure:** The Security Gate failed: the findings it evaluated exceed the configured thresholds.
 - **⚪ Neutral:** The Security Gate does not apply to this pull request's target branch. Findings are still reported, but they do not block the merge. See [Pull Request Target Branches](../security-scans/security-gate.md#pull-request-target-branches).
 
+In a [monorepo](../platform/monorepo.md#pull-request-scans), there is still one check for each pull request:
+
+{/* monorepo-pr-scans off: start */}
+
+- While pull request scans of monorepos are off for your company, the check is **Neutral** and says that the pull request was not scanned.
+
+{/* monorepo-pr-scans off: end */}
+
+{/* monorepo-pr-scans on: start */}
+
+- When they are on, the check shows the worst result among the folders that the pull request affects.
+
+{/* monorepo-pr-scans on: end */}
+
 In addition to the status check, the **Conviso Bot** will post a detailed comment on the PR summarizing the findings.
 
 ![img](../../static/img/github/pr-comment-example.png)

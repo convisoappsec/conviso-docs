@@ -51,6 +51,24 @@ For more information, refer to the [Azure DevOps PR Scans](../../integrations/az
 
 GitLab merge requests and Bitbucket pull requests are scanned the same way, once **Conviso PR Scans** is on in their setup. See [GitLab Integration](../../integrations/gitlab-repositories.md#scans-on-merge-requests) and [Bitbucket Integration](../../integrations/bitbucket.md#scans-on-pull-requests).
 
+## Monorepos
+
+Pull request scans of [monorepos](../../platform/monorepo.md) are turned on separately. Ask your account manager if they are on for your company.
+
+{/* monorepo-pr-scans off: start */}
+
+While they are off, the pull request is not scanned. The check says so and does not block the merge.
+
+{/* monorepo-pr-scans off: end */}
+
+{/* monorepo-pr-scans on: start */}
+
+When they are on, the pull request gets one check. It shows the worst Security Gate result among the folders that the pull request affects, and lists the result of each folder.
+
+{/* monorepo-pr-scans on: end */}
+
+See [Pull request scans of a monorepo](../../platform/monorepo.md#pull-request-scans).
+
 ## Best Practices for PR Scanning
 
 To get the most out of PR Scanning, consider the following best practices:
