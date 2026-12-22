@@ -624,6 +624,7 @@ Deleting takes some time to finish, because the findings are deleted first.
 - Up to 100 folders can be registered at a time.
 - At the root, the scan and the Security Gate have to name the folders. No option covers all of them.
 - A folder that looks like a project and is not registered is on no asset. See [Code outside the folders](#code-outside-the-folders).
+- The scan of a folder is full by default, so the SAST and IaC findings of a file that was deleted or renamed stay open. Set them to **Fixed**, or run a scan with `BASELINE_COMMIT` set to a commit from before that change.
 - Two assets of a monorepo cannot be merged into one.
 - GitHub security alerts are not synchronized into a monorepo.
 - The folders marked in the Preview are a guess. Always check them.
