@@ -31,7 +31,7 @@ To seamlessly integrate Conviso Platform with Jira, follow these step-by-step pr
 
 **[1 - Configure the integration between Conviso Platform and Jira](#configure-the-integration-between-conviso-platform-and-jira)**
 
-**[2 - How to Modify the Policy to Automatically Create Issues in Jira](#how-to-modify-the-policy-to-automatically-create-issues-in-jira)**
+**[2 - How to Automatically Create Issues in Jira](#how-to-automatically-create-issues-in-jira)**
 
 **[3 - How to Manually Create Issues in Jira](#how-to-manually-create-issues-in-jira)**
 
@@ -101,19 +101,17 @@ To seamlessly integrate Conviso Platform with Jira, follow these step-by-step pr
 
 </div>
 
-## How to Modify the Policy to Automatically Create Issues in Jira
+## How to Automatically Create Issues in Jira
 
-Conviso Platform allows you to enable a policy that defines which vulnerability severities will be automatically sent to Jira. To configure it, follow the steps below:
+Conviso Platform allows you to enable a setting that defines which vulnerability severities will be automatically sent to Jira. To configure it, follow the steps below:
 
-**Step 1 -** At the sidebar menu, click **Policies**.
+**Step 1 -** In the top bar, click the **Settings** icon. Under **Vulnerabilities**, open **Defect tracker**.
 
-**Step 2 -** Enable the **Convert vulnerabilities into issues in defect tracking tools** policy. You can choose to send vulnerabilities of all severities (selecting **All vulnerabilities**) or enable only specific severities:
+**Step 2 -** Turn on **Create issues automatically** and choose the **Severities**: **All severities, including new ones**, or **Only these** to select specific ones.
 
-<div style={{textAlign: 'center'}}>
+**Step 3 -** Click **Save**.
 
-![img](../../static/img/jira/jira-img9.png)
-
-</div>
+![Defect tracker settings with automatic issues turned on for Critical and High](../../static/img/screenshots/settings-defect-tracker-20261222-144656.png "Step 2: automatic issues turned on for the Critical and High severities.")
 
 ## How to Manually Create Issues in Jira
 

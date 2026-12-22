@@ -21,9 +21,9 @@ There are two ways to use **Autofix**:
 
 ![Generate Fix button](../../static/img/platform/vulnerabilities-img18.png)
 
-2. **Automatic mode**: When the Autofix policy is enabled in **Policies**, the platform can automatically generate pull requests for eligible vulnerabilities without manual intervention.
+2. **Automatic mode**: When the **Auto-fix** policy is on, the platform can automatically generate pull requests for eligible vulnerabilities without manual intervention. You choose the repositories and the severities in [Policies](../platform/policies.md#auto-fix).
 
-![Autofix policy](../../static/img/platform/vulnerabilities-img19.png)
+![Auto-fix policy with the severities queued for each repository](../../static/img/screenshots/policies-auto-fix-20261222-144656.png "Auto-fix turned on for some repositories, each with its own severities.")
 
 ## Review Flow
 

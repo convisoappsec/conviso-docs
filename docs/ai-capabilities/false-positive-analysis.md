@@ -11,7 +11,7 @@ image: '/static/img/securityfeedseo.png'
 
 **False Positive Analysis** uses the **AppSec AI Agent** to help validate whether a reported vulnerability should remain actionable or be treated as a false positive.
 
-When enabled through **Policies**, the capability can:
+When enabled in **Settings**, the capability can:
 
 * analyze vulnerabilities using AI;
 * update the status to **False Positive** or **Identified**;
@@ -49,4 +49,10 @@ The same applies when the outcome is **Identified** instead of **False Positive*
 
 ## Requirement
 
-To use **False Positive Analysis**, enable it first in **Policies**.
+To use **False Positive Analysis**, enable it first:
+
+1. In the top bar, click the **Settings** icon.
+2. Under **Vulnerabilities**, open **False positive analysis**.
+3. Turn on **Enable agent** and click **Save**.
+
+The agent analyzes only vulnerabilities in the **Identified** status.
