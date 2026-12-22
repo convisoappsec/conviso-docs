@@ -693,7 +693,6 @@ Deleting takes some time to finish, because the findings are deleted first.
 - [Scan Setup](../security-scans/scan-setup.md)
 - [Pull Request Scanning](../security-scans/pull-requests/pull-requests.md)
 - [Asset Management](./asset-management.md)
-- [Repositories and Branches](./repositories-and-branches.md)
 
 ## Support
 

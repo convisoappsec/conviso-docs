@@ -94,6 +94,8 @@ With the integration configured, you can now start importing your projects. To d
 
 Next, select the projects you want to import into the Conviso Platform and click **Add**.
 
+In **Repository**, enter the repository of each project, such as `github.com/acme/shop`. In **Branches**, choose the branches to import. The vulnerabilities go to that repository, under each branch. See [Branches](../platform/asset-management.md#branches).
+
 :::info Monorepos
 When several projects of Fortify share one repository, fill in **Repository** and then **Folder** for each one, such as `services/auth`. Each project then reports to the asset of its folder. In a repository declared as a monorepo, the folder is required. See [Set up a monorepo](../platform/monorepo.md#third-party-scanners).
 :::

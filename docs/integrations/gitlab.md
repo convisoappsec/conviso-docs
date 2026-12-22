@@ -293,7 +293,7 @@ create a second Asset for the same scanner project. Restrict the job in your YAM
 
 The asset this job reports to becomes — or joins — the repository at that address, and the
 findings appear under the branch above. See
-[Repositories and Branches](../platform/repositories-and-branches.md#how-your-assets-become-repositories).
+[How your assets become repositories](../platform/asset-management.md#how-your-assets-become-repositories).
 
 **[Unlock the full potential of your Application Program  with Conviso Platform integrations. Visit our Integration page now to get started.](https://bit.ly/3NzvomE)**
 

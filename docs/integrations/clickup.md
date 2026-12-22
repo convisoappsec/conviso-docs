@@ -99,6 +99,8 @@ With **Custom Configuration**, you can specifically link a Conviso Platform asse
 
 </div>
 
+To send only the vulnerabilities of some [branches](../platform/asset-management.md#branches) of a repository, choose them in **Branch per repository**. If you leave it empty, the configuration covers every branch that does not have its own.
+
 ### b) Default Configuration
 
 **Step 6 -** Check the **Default Configuration** field (notice that the Asset label is no longer available), select the **ClickUp Space**, **Folder** (optional), and finally the **List**:
