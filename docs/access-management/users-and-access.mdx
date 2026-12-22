@@ -106,6 +106,10 @@ Access should follow a person's current role, not their historical role.
 
 Review privileged profiles, direct exceptions, and service accounts regularly. An effective review asks two questions for every account: “Does this account still need this profile?” and “Does it still need this scope?”
 
+## How people sign in
+
+People sign in with email and password, with your company's SSO, or with a Google account or Microsoft work account that uses the same email. The Google and Microsoft buttons only open accounts that already exist: they do not create users or change anyone's access, and they do not work when your company requires SSO. See <Link to="/access-management/signing-in">Signing In</Link>.
+
 ## SSO and identity-provider mapping
 
 With SAML SSO, your identity provider can manage both team membership and access profiles:
@@ -139,6 +143,7 @@ See <Link to="/security-scans/conviso-ast/">Conviso AST permissions</Link> and t
 | Symptom | Check |
 | --- | --- |
 | A user can sign in but sees no data | Confirm that an invitation or team grants access; a profile alone is not enough. |
+| A user cannot sign in with Google or Microsoft | Confirm that the user has an account with that same email and that your company does not require SSO. See <Link to="/access-management/signing-in#troubleshooting">Signing In</Link>. |
 | A menu item or action is missing | Review the permissions in the user's profile and the company's enabled plan features. |
 | An SSO user receives an unexpected profile | Check the role mapping and the value sent by the identity provider; SSO applies it again at login. |
 | An SSO user is not added to a team | Check the group attribute name and value exactly as sent by the identity provider. |
