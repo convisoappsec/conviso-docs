@@ -252,7 +252,13 @@ The JSON file contains the same payload used by the CLI, which is useful for CI 
 
 ### Monorepos
 
-In a [monorepo](../platform/monorepo.md), each registered folder is an asset with its own Security Gate. At the root of the repository, the command evaluates every registered folder and prints one result for each:
+In a [monorepo](../platform/monorepo.md), each registered folder is an asset with its own Security Gate. At the root of the repository, name the folders to evaluate:
+
+```bash
+conviso vulnerability assert-security-rules --folder services/auth --folder services/payments
+```
+
+The command prints one result for each folder:
 
 ```text
 💬 Security gate by folder:
@@ -260,9 +266,9 @@ In a [monorepo](../platform/monorepo.md), each registered folder is an asset wit
    services/payments: PASS
 ```
 
-If any folder fails, the command exits with a non-zero status. Use `--folder services/auth` to evaluate only that folder. With `--output`, the JSON file holds the overall status and a `folders` list with the result of each one. This requires Conviso AST 4.2.0 or newer.
+If any folder fails, or if the command names no folder at the root, it exits with a non-zero status. With `--output`, the JSON file holds the overall status and a `folders` list with the result of each one. This requires Conviso AST 4.2.0 or newer.
 
-Do not set `CONVISO_ASSET_ID` at the root of a monorepo. See [Security Gate in a monorepo](../platform/monorepo.md#security-gate).
+The SAST, IaC, and secret findings in the [code outside the folders](../platform/monorepo.md#code-outside-the-folders), such as `infra/`, count in the gate of each folder. See [Security Gate in a monorepo](../platform/monorepo.md#security-gate).
 
 ### Using YAML-based Configuration
 

@@ -148,10 +148,10 @@ A repository's own pattern, set in **Repositories**, wins over the setup:
 
 In a [monorepo](../platform/monorepo.md), each registered folder is its own asset. When at least one of them was registered through this connection:
 
-- A merge scans every registered folder, in one run of the orchestrator.
+- A merge scans every registered folder that is not archived, in one run of the orchestrator.
 - **Run AST** on the asset of a folder scans only that folder.
 
-The orchestrator pipeline needs Conviso AST 4.2.0 or newer. See [Scans on merge and Run AST](../platform/monorepo.md#scans-on-merge-and-run-ast).
+Both also cover the [code outside the folders](../platform/monorepo.md#code-outside-the-folders). The orchestrator pipeline needs Conviso AST 4.2.0 or newer, and its file has to use the `asset_id` input. See [Scans on merge and Run AST](../platform/monorepo.md#scans-on-merge-and-run-ast).
 
 ### Delete a setup
 

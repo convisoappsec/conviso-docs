@@ -213,8 +213,8 @@ Every scan command accepts the same set of options:
 | `-r`, `--repository-dir <dir>` | Directory to scan. | current directory |
 | `-o`, `--output <file>` | Where to write the session result zip. | `output.zip` |
 | `--branch-name <name>` | Branch this scan covers. Overrides every automatic detection. | auto-detected |
-| `--asset-id <id>` | Report to this asset, bypassing repository lookup and asset creation (env: `CONVISO_ASSET_ID`). | auto |
-| `--folder <folder>` | In a [monorepo](../../platform/monorepo.md), scan only this folder, from the root of the repository. Repeat it for more folders. If the repository is not a monorepo yet, **it declares it as one**. Requires 4.2.0 or newer. | every registered folder |
+| `--asset-id <id>` | Report to this asset, bypassing repository lookup and asset creation (env: `CONVISO_ASSET_ID`). At the root of a [monorepo](../../platform/monorepo.md#at-the-root-by-asset-id), scan the folder of this asset. There, repeat it for more folders. | auto |
+| `--folder <folder>` | At the root of a [monorepo](../../platform/monorepo.md#at-the-root-by-folder), scan this folder, which has to be registered on the Platform. Repeat it for more folders. Requires 4.2.0 or newer. | — |
 | `--asset-name <name>` | Report to the asset with this name (env: `CONVISO_ASSET_NAME`). **Deprecated** — see [Asset resolution](#asset-resolution). | — |
 | `--company-id <id>` | Company the scan reports to (env: `CONVISO_COMPANY_ID`). | from environment |
 | `--dry-run` | Run without writing to the Platform. See [Dry-Run mode](#dry-run-mode). | off |
@@ -239,14 +239,14 @@ The unified scan — runs SAST, SCA, IaC, SBOM, and secret analysis, then report
 conviso ast run
 ```
 
-At the root of a monorepo, it scans each registered folder into its own asset. See [Scan in your pipeline](../../platform/monorepo.md#scan-in-your-pipeline).
+At the root of a monorepo, the command has to say which folders it covers, with `--folder` or `--asset-id`. Without them, the scan is refused. See [Scan in your pipeline](../../platform/monorepo.md#scan-in-your-pipeline).
 
 The command does not fail because of findings. It exits with one of these codes:
 
 | Exit code | Meaning |
 | :--- | :--- |
 | `0` | The scan finished. |
-| `1` | The scan failed. In a monorepo, at least one folder failed or is no longer in the repository. |
+| `1` | The scan failed or was refused. In a monorepo, this includes a scan in which at least one folder failed. |
 | `10` | The license policy or the package policy of the asset blocked at least one component. |
 | `11` | The licenses of at least one component could not be checked, and the policy is set to fail in that case. |
 
@@ -327,8 +327,8 @@ conviso vulnerability assert-security-rules
 | `--rules-file` | Path to a local YAML rules file. If omitted, uses the rules configured on the Platform. |
 | `-o`, `--output` | Write the gate result to a JSON file. |
 | `--branch-name` | Branch to evaluate. Defaults to the checked-out branch. |
-| `--asset-id`, `--company-id` | Target selection. |
-| `--folder` | In a [monorepo](../../platform/monorepo.md#security-gate), evaluate only this folder, from the root of the repository. Repeat it for more folders. By default, every registered folder is evaluated. |
+| `--asset-id`, `--company-id` | Target selection. At the root of a monorepo, repeat `--asset-id` for the asset of each folder. |
+| `--folder` | At the root of a [monorepo](../../platform/monorepo.md#security-gate), evaluate this folder. Repeat it for more folders. There, the command has to name the folders, with this option or with `--asset-id`. |
 | `-r`, `--repository-dir` | Directory the asset is resolved from. Default: current directory. |
 
 ## Auto-closing resolved vulnerabilities
@@ -362,7 +362,7 @@ Conviso AST decides which asset receives the findings in this order:
 
 No manual configuration is required: run the scan from inside a directory with a valid Git remote.
 
-In a [monorepo](../../platform/monorepo.md), the folder counts too: the scan reports to the asset of the folder it runs in, and a scan at the root reports to the asset of each registered folder. At the root, do not set `--asset-id` or `CONVISO_ASSET_ID`.
+In a [monorepo](../../platform/monorepo.md), the folder counts too. Inside a folder, the scan reports to the asset of that folder: do not set `--asset-id` or `CONVISO_ASSET_ID` there. At the root, it reports to the asset of each folder that you name. In both cases, it never creates an asset: [register the folders](../../platform/monorepo.md#register-the-folders) first.
 
 :::warning `--asset-name` is being discontinued
 `--asset-name` / `CONVISO_ASSET_NAME` will be removed. Every scan that uses it logs a deprecation
@@ -394,7 +394,7 @@ Branch names are normalized before submission: whitespace is trimmed and a `refs
 | `CONVISO_API_KEY` | **Required** | — | Your Conviso Platform API Key. |
 | `CONVISO_COMPANY_ID` | Conditional | — | The company the scan reports to. Required when your API Key has access to more than one company. |
 | `CONVISO_API_URL` | Optional | `https://api.conviso.io` | Base URL of your Conviso Platform instance. |
-| `CONVISO_ASSET_ID` | Optional | — | Report to this asset, bypassing repository lookup and asset creation. `--asset-id` takes precedence. |
+| `CONVISO_ASSET_ID` | Optional | — | Report to this asset, bypassing repository lookup and asset creation. At the root of a [monorepo](../../platform/monorepo.md#at-the-root-by-asset-id), it takes the ids of several folders' assets, separated only by commas: `3268,3269`. `--asset-id` takes precedence. |
 | `CONVISO_ASSET_NAME` | **Deprecated** | — | Report to the asset with this name. Being discontinued — use `CONVISO_ASSET_ID`. |
 | `CONVISO_BRANCH_NAME` | Optional | — | Branch this scan covers. Read before `CONVISO_BRANCH` and before every CI variable. |
 | `CONVISO_BRANCH` | Optional | — | The same, read right after `CONVISO_BRANCH_NAME`. |

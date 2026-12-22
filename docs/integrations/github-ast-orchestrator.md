@@ -64,7 +64,12 @@ Each GitHub organization has its own setup in [Scan Setup](../security-scans/sca
 :::
 
 :::info Monorepos
-To scan a [monorepo](../platform/monorepo.md#scans-on-merge-and-run-ast), the orchestrator needs Conviso AST **4.2.0 or newer**. The `latest` tag used in this guide already covers it once your runner pulls the image again. Do not write a fixed asset id in the pipeline: after a merge, Conviso sends none, so that every registered folder is scanned.
+To scan a [monorepo](../platform/monorepo.md#scans-on-merge-and-run-ast), the orchestrator needs:
+
+- Conviso AST **4.2.0 or newer**. The `latest` tag used in this guide already covers it once your runner pulls the image again.
+- A workflow file that uses the `asset_id` input, as the one in this guide does. After a merge, Conviso sends in it the ids of the assets of the registered folders, separated by commas. If your file does not use `asset_id`, the scan is refused: update it with the one in this guide.
+
+Do not write a fixed asset id in the file. In a manual run, fill in `asset_id` yourself, with the ids separated by commas and without spaces.
 :::
 
 | Term | Exact meaning |

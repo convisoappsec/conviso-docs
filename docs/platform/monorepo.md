@@ -68,7 +68,7 @@ docker run --rm convisoappsec/convisoast:latest conviso --version
 | A copy of the image in your own registry | Copy 4.2.0 or newer to it. |
 | The old CLI (`convisocli`, version 3.x or earlier) | Replace it with the image above. The command is the same, `conviso ast run`. Check the other options you use in the [command reference](../security-scans/conviso-ast/conviso-ast.md#command-reference). |
 
-Remember the pipelines that are easy to forget: scheduled ones, the ones of old branches, and the orchestrator. The orchestrator is a pipeline like the others: check the image tag in its file.
+Remember the pipelines that are easy to forget: scheduled ones, the ones of old branches, and the orchestrator. The orchestrator is a pipeline like the others: check the image tag in its file, and also [that it passes on the asset ids](#scans-on-merge-and-run-ast).
 
 :::caution The old CLI does not work with monorepos
 The old CLI does not know about folders. In a monorepo, the scan stops working, and nothing is recorded on the asset of the folder:
@@ -106,14 +106,14 @@ To find out, go to **Inventory > Assets**, set **Type** to **Repository**, and s
 :::caution Register the folders before the first scan or import
 Two things create an asset for the whole repository, and then it can no longer be declared:
 
-- **A scan at the root.** In a repository with no asset, `conviso ast run` creates one for the whole repository. Register the folders before you add the scan to the pipeline, or let the [first scan declare them](#from-the-pipeline).
+- **A scan at the root.** In a repository that has no asset and is not a monorepo yet, `conviso ast run` creates one for the whole repository. Register the folders before you add the scan to the pipeline.
 - **A connection that imports all repositories.** Register the folders before that import, or leave the repository out of it.
 :::
 
 ### 4. Check access and plan
 
 - Each folder uses **one asset slot** of your plan.
-- The API key of the pipeline needs to create assets and to write scan results. The default profile **Service Account (CI/CD)** has both. See [Conviso AST permissions](./user-management.md#conviso-ast-permissions).
+- The API key of the pipeline needs the **Write results to the platform** permission, and its Access has to include the asset of each folder. It does not need to create assets. The default profile **Service Account (CI/CD)** has the permission. See [Conviso AST permissions](./user-management.md#conviso-ast-permissions).
 - To register the folders on the screen, you need permission to create assets. To do it through a connection, you also need permission to edit that integration.
 - If the form to create a repository does not ask **What becomes an asset?**, monorepo support is not on for your company. Ask your account manager.
 
@@ -125,25 +125,27 @@ Two things create an asset for the whole repository, and then it can no longer b
 | Findings | All together | Each finding is on the asset of its folder |
 | Security Gate | One result | One result for each folder |
 | Plan slots | One | One for each folder |
-| Scan at the root | Scans everything into one asset | Scans each registered folder into its own asset |
-| Code outside the folders | Scanned | **Not scanned on any asset** |
+| Scan at the root | Scans everything into one asset | Scans the folders you name, each into its own asset |
+| Code outside the folders | Scanned | Scanned into the asset of **every** folder |
 
-The last line matters. In the example, `infra/` is on no asset until you register it as a folder too.
+The last line matters. In the example, a finding in `infra/` appears on `services/auth` and on `services/payments`, and counts in the Security Gate of both. See [Code outside the folders](#code-outside-the-folders).
 
 ## Register the folders
 
-There are three ways:
+You register the folders on the Platform, before the first scan. A scan never registers a folder and never declares a monorepo.
 
-| | Through a connection | By URL | From the pipeline |
-| :--- | :--- | :--- | :--- |
-| What you need | A connection that has access to the repository | Only the URL | The scan command |
-| How you choose the folders | From a list | You type them | You name them with `--folder` |
-| Scans in your own pipeline | Yes | Yes | Yes |
-| Scans run by Conviso (on merge, on pull requests, **Run AST**) | Yes, when they are set up | Not by itself | Not by itself |
+There are two ways:
 
-If you want Conviso to run scans for you, connect the provider **before** you register the folders. One folder registered through the connection is enough: from then on, those scans cover **every** registered folder of the repository, including the ones registered by URL or from the pipeline.
+| | Through a connection | By URL |
+| :--- | :--- | :--- |
+| What you need | A connection that has access to the repository | Only the URL |
+| How you choose the folders | From a list | You type them |
+| Scans in your own pipeline | Yes | Yes |
+| Scans run by Conviso (on merge, on pull requests, **Run AST**) | Yes, when they are set up | Not by itself |
 
-The first two use the same form. It looks for a connection with access to the URL, and asks you to type the folders when there is none.
+If you want Conviso to run scans for you, connect the provider **before** you register the folders. One folder registered through the connection is enough: from then on, those scans cover **every** registered folder of the repository, including the ones registered by URL.
+
+Both use the same form. It looks for a connection with access to the URL, and asks you to type the folders when there is none.
 
 ### Through a connection
 
@@ -204,20 +206,6 @@ The folders are not checked against the repository: **a misspelled folder become
 
 If you connect the provider later, register **at least one new folder** through the connection. From then on, the scans run by Conviso cover the older folders too. If every folder is already registered, the form has nothing to create: contact our support team.
 
-### From the pipeline
-
-You can also register folders with the scan itself, even as the first scan of the repository. At the root of the repository, name each folder with `--folder`:
-
-```bash
-conviso ast run --folder services/auth --folder services/payments
-```
-
-:::caution `--folder` is not only a filter
-If the repository is not a monorepo yet, **this command declares it**, creates the two assets, and scans them. It does not ask for confirmation, and [there is no button to undo it](#2-know-what-cannot-be-undone).
-:::
-
-If the whole repository is already an asset, the command is refused, and nothing is declared or scanned.
-
 ### Declare without creating an asset
 
 Some repositories already have assets in folders but were never declared as a monorepo. When you open the form for that repository and choose no new folder, the button changes to **Declare as a monorepo**.
@@ -232,11 +220,18 @@ Some repositories already have assets in folders but were never declared as a mo
 - The existing assets stay as they are.
 - As with any monorepo, [there is no button to undo it](#2-know-what-cannot-be-undone).
 
-With no connection, type at least one folder that already has an asset to see the button. This can only be done on the screen. In the pipeline, `--folder` needs at least one folder without an asset to declare the repository.
+With no connection, type at least one folder that already has an asset to see the button.
 
 ### Add more folders later
 
 Register them in the same way. The folders that already have an asset appear as **Already registered** and do not change.
+
+Then update the pipeline of the repository:
+
+- If it runs at the root, add the new folder to the scan and to the Security Gate. They cover only the folders you name.
+- Check that the Access of the API key includes the new asset.
+
+The scans that Conviso starts after a merge include the new folder on their own.
 
 ### Rules for folders
 
@@ -267,22 +262,26 @@ When the repository has more services than free slots, no folder comes marked. M
 
 ## Scan in your pipeline
 
-There are three ways to run the scan. All of them report each finding with its path from the root of the repository.
+There are three ways to run the scan. All of them report each finding with its path from the root of the repository, and all of them also cover the [code outside the folders](#code-outside-the-folders).
 
-| Command | What it scans | Creates missing assets? |
-| :--- | :--- | :--- |
-| `conviso ast run` at the root | Every registered folder | No |
-| `conviso ast run --folder <folder>` at the root | Only the folders you name | Yes |
-| `conviso ast run` inside a folder | Only that folder | Yes |
+| Command | What it scans |
+| :--- | :--- |
+| `conviso ast run --folder <folder>` at the root | The folders you name |
+| `conviso ast run --asset-id <id>` at the root | The folders of the assets you name |
+| `conviso ast run` inside a folder | Only that folder |
 
-Each asset created by a scan uses one slot of your plan.
+At the root, the command has to say which folders it covers. `conviso ast run` alone is refused there, and the message lists the registered folders:
 
-### At the root: every registered folder
+```text
+ERROR - MONOREPO - https://github.com/acme/shop is a monorepo, and folders of it are registered as assets on the Conviso Platform (services/auth, services/payments). Say what to cover: --folder <folder>, once for each folder, or --asset-id <id>, once for the asset of each folder. Nothing was scanned.
+```
 
-Use this when one pipeline covers the whole repository. Run the same command as always, at the root of the repository:
+### At the root, by folder
+
+Use this when one pipeline covers the whole repository. Give `--folder` once for each folder:
 
 ```bash
-conviso ast run
+conviso ast run --folder services/auth --folder services/payments
 ```
 
 On GitHub Actions:
@@ -303,9 +302,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Run AST
-        run: conviso ast run
+        run: conviso ast run --folder services/auth --folder services/payments
       - name: Security Gate
-        run: conviso vulnerability assert-security-rules
+        run: conviso vulnerability assert-security-rules --folder services/auth --folder services/payments
 ```
 
 The last step is optional. It fails the pipeline when the [Security Gate](#security-gate) of a folder fails.
@@ -314,13 +313,13 @@ The log shows the folders at the start and the result of each one at the end:
 
 ```text
 INFO - MONOREPO - Root of https://github.com/acme/shop: scanning 2 folder(s), each on its own asset: services/auth, services/payments
+INFO - MONOREPO - Outside every registered folder, scanned on the asset of each folder of this run: .github/, .gitignore, README.md, infra/, package-lock.json, package.json
 INFO - MONOREPO - Folder services/auth (1/2)
 ...
 INFO - MONOREPO - Folder services/payments (2/2)
 ...
 INFO - MONOREPO - services/auth: ok (asset 3268)
 INFO - MONOREPO - services/payments: ok (asset 3269)
-WARNING - MONOREPO - Not scanned on any asset, as no registered folder covers them: .github/, .gitignore, README.md, infra/, package-lock.json, package.json
 INFO - SARIF - report saved to /tmp/output.sarif
 INFO - JSON - report saved to /tmp/conviso-findings.json
 INFO - AST - exitcode = 0
@@ -330,37 +329,47 @@ Each line starts with the date and the time, left out here.
 
 What to expect:
 
-- The warning lists the files and folders that are in no registered folder. Dependency files are an exception: the services below `package-lock.json` still read it. See [Dependencies](#dependencies-sca-and-sbom).
 - The folders are scanned one after the other, so the time grows with the number of folders.
 - If one folder fails, the others are still scanned, and the command fails at the end.
-- If a registered folder no longer exists in the repository, the others are scanned, and the command fails at the end. Archive or delete the asset of that folder.
 - If the **Compliance Policy** of a folder blocks a license or a package, the others are still scanned, and the command fails at the end. Each folder follows the policy of its own asset.
-- Archived folders are left out, and they do not make the command fail.
-- The scan writes one SARIF report (`/tmp/output.sarif`) and one JSON report of the findings (`/tmp/conviso-findings.json`) with the findings of every folder, each with its path from the root of the repository. No field names the folder: read it from the path. Neither report is written when a folder fails or is no longer in the repository.
-- Do not set `CONVISO_ASSET_ID` or `--asset-id` here. With the id of a folder's asset, only that folder is scanned. With any other id, the scan is refused.
+- If a folder you name has no asset, or is no longer in the repository, **nothing is scanned**. Register the folder, or remove it from the command.
+- An archived folder that you name is still scanned, although its asset accepts no new findings. Remove it from the command.
+- The scan writes one SARIF report (`/tmp/output.sarif`) and one JSON report of the findings (`/tmp/conviso-findings.json`) with the findings of every folder, each with its path from the root of the repository. No field names the folder: read it from the path. Neither report is written when a folder fails.
 
 The exit code says why the command failed. When there is more than one reason, 10 comes first, then 11, then 1:
 
 | Exit code | Meaning |
 | :--- | :--- |
-| `0` | Every folder was scanned, or left out because it is archived. |
-| `1` | A folder failed, or is no longer in the repository. |
+| `0` | Every folder was scanned. |
+| `1` | The command was refused, or a folder failed. |
 | `10` | The license policy or the package policy blocked at least one folder. |
 | `11` | The licenses of at least one folder could not be checked, and its policy is set to fail in that case. |
 
-### At the root: only some folders
+### At the root, by asset id
 
-Use `--folder` once for each folder:
+Instead of the folders, you can give the id of the asset of each one. The list of assets shows the ids:
 
 ```bash
-conviso ast run --folder services/auth --folder services/payments
+conviso ast run --asset-id 3268 --asset-id 3269
 ```
 
-A named folder that has no asset gets one. If the repository is not a monorepo yet, this command [declares it](#from-the-pipeline).
+Or use the variable, with the ids separated only by commas, without spaces:
+
+```bash
+export CONVISO_ASSET_ID=3268,3269
+conviso ast run
+```
+
+The scans that Conviso starts work this way. The log, the reports, and the exit codes are the same as by folder, but a list of several ids does not stop at the first problem:
+
+- A folder whose asset is archived is left out, and it does not make the command fail.
+- If a folder is no longer in the repository, the others are still scanned. The same happens with a wrong id, or with the id of an asset that the API key cannot access. In these cases, the command fails at the end with exit code 1, and writes neither report.
+
+`--asset-id` wins over the variable. Do not combine several ids with `--folder`: the command is refused.
 
 ### Inside one folder
 
-Use this when each service has its own pipeline, in a repository that **is already a monorepo**. In any other repository, a scan inside a folder reports to an asset of that folder alone, without the URL and the branch of the repository. When monorepo support is on for your company, the log of that scan says so and gives the way out: run `conviso ast run --folder services/auth` at the root, which [declares the repository](#from-the-pipeline).
+Use this when each service has its own pipeline, in a repository that **is already a monorepo**. In any other repository, a scan inside a folder reports to an asset of that folder alone, without the URL and the branch of the repository. When monorepo support is on for your company, the log of that scan says so. For the folder to have its own asset in the repository, [register it](#register-the-folders).
 
 Check out the whole repository, and run the scan from the folder:
 
@@ -376,6 +385,15 @@ conviso ast run -r services/auth
 ```
 
 The first lines of that log say `Not a git repository` and `Branch: None`. This is expected: right after them, the scan finds the repository, the folder, and the branch.
+
+:::caution Do not set an asset id inside a folder
+Here, leave out `--asset-id` and `CONVISO_ASSET_ID`, even with the id of the asset of that folder. With an id, the scan covers only the path it runs in:
+
+- The code outside the folders is not scanned.
+- The secrets that other scans recorded on that asset are **closed**. The next scan without the id opens them again, but without the status they had, such as Risk Accepted.
+
+If your pipeline sets `CONVISO_ASSET_ID` for every job, unset it in this one.
+:::
 
 On GitHub Actions, you can run it only when that service changes:
 
@@ -400,14 +418,42 @@ jobs:
         run: conviso ast run
 ```
 
-Where you run the scan matters:
+With `paths`, a change only in `infra/` does not start this scan. The asset of the folder shows that change after its next scan.
+
+In a monorepo, where you run the scan matters:
 
 | Where | What happens |
 | :--- | :--- |
 | In a registered folder, such as `services/auth` | Scans that folder |
 | Deeper than a registered folder, such as `services/auth/src` | Scans the whole of `services/auth` |
-| Above registered folders, such as `services` | Scans every registered folder below it, each on its own asset, as a scan at the root does. `--folder` is refused there |
-| In a folder that is not registered, nor inside one that is | Creates an asset for **that exact folder** |
+| Above registered folders, such as `services` | Refused, unless you give `--asset-id` for the asset of each folder below it. `--folder` is refused there |
+| In a folder that is not registered, nor inside one that is | Refused. [Register the folder](#register-the-folders) first |
+
+### Code outside the folders
+
+Some code is in no registered folder: in the example, `infra/`, `.github/`, and the files at the root. Every scan covers it too, whichever folders you name:
+
+- Its SAST, IaC, and secret findings are recorded on the asset of **each folder that the scan covers**.
+- They count in the [Security Gate](#security-gate) of each of those folders, so one finding in `infra/` can fail them all.
+- Fix it once. The finding closes on each asset at the next scan of that folder.
+- Each asset follows its own rules and excluded paths.
+
+The log lists this code in the line `Outside every registered folder`.
+
+**A folder that looks like a project is the exception.** If nobody registered it, it is **not scanned on any asset**, and the log asks you to register it. For example, with a new `services/catalog` that has its own `package.json`:
+
+```text
+WARNING - MONOREPO - Not scanned on any asset: services/catalog/. Each has a dependency manifest or a Dockerfile of its own and is not registered. Register it as a folder of the monorepo on the Conviso Platform for it to be scanned on its own asset.
+```
+
+A folder looks like a project when it has one of these:
+
+- A dependency file, such as `package.json`, `go.mod`, `pom.xml`, or `requirements.txt`. This includes shared libraries.
+- A Dockerfile. One for development, such as `Dockerfile.dev`, does not count, nor does one in a folder of tools, such as `tools/` or `infra/`.
+
+When you register a folder, the findings that its files had on the other assets close at the next scan of each one. An archived folder still counts as registered: its code is on no other asset.
+
+Dependencies follow another rule. See [Dependencies](#dependencies-sca-and-sbom).
 
 ### Container images
 
@@ -419,19 +465,19 @@ conviso container run acme/auth:1.0 --folder services/auth
 
 ### Dry run
 
-With `--dry-run`, nothing is declared, created, or sent. All the code is scanned together, and `--folder` is ignored.
+With `--dry-run`, nothing is created or sent. All the code is scanned together, so the command does not need to name the folders at the root. `--folder` and a list of asset ids are ignored.
 
 The ids in the JSON report of a dry run do not all match the findings of a folder's asset. Inside a folder, the SAST, IaC, and secret ids do not match. At the root, the SAST and IaC ids do not match. The dependency (SCA) ids always match. To compare findings with those of a folder's asset, use the JSON report of a scan without `--dry-run`, inside the folder or at the root.
 
 ## Security Gate
 
-The [Security Gate](../security-scans/security-gate.md) compares the findings of an asset with the limits you set, and fails the pipeline when they are exceeded. Run it after the scan, from the same directory:
+The [Security Gate](../security-scans/security-gate.md) compares the findings of an asset with the limits you set, and fails the pipeline when they are exceeded. Run it after the scan, from the same directory. At the root, name the folders, as in the scan:
 
 ```bash
-conviso vulnerability assert-security-rules
+conviso vulnerability assert-security-rules --folder services/auth --folder services/payments
 ```
 
-At the root, you get one result for each folder. In a folder that holds registered folders, such as `services`, you get one for each registered folder below it:
+You get one result for each folder:
 
 ```text
 💬 Security gate by folder:
@@ -439,12 +485,13 @@ At the root, you get one result for each folder. In a folder that holds register
    services/payments: PASS
 ```
 
+- At the root, the command that names no folder is refused, and ends with exit code 1. Inside a registered folder, it needs no option and evaluates that folder.
+- `--asset-id` and `CONVISO_ASSET_ID` also work at the root. With several ids, archived folders are left out and do not fail the gate. A wrong id, or one that the API key cannot access, makes the command fail after the other folders are evaluated.
+- The findings in the [code outside the folders](#code-outside-the-folders) count in the result of each folder.
 - `NOT_APPLIED` means that the gate gave no verdict for that folder. When no rule applies to it, or when it has no asset yet, the command does not fail for that reason. When the Platform could not be reached, it does.
 - If any folder fails, the command ends with exit code 1.
-- Use `--folder services/auth` to evaluate only that folder.
 - With `-o gate.json`, the file holds the overall status and a `folders` list with the result of each one.
-- Archived folders, and folders that are not in the repository any more, are skipped. They do not fail the gate.
-- The gate never creates assets and never declares a monorepo. Scan first.
+- The gate never creates assets. Register the folders and scan them first.
 - The command prints a deprecation banner. It still works. See [Running Security Gate in CI/CD with AST](../security-scans/security-gate.md#running-security-gate-in-cicd-with-ast).
 
 ## Scans on merge and Run AST
@@ -453,15 +500,18 @@ Conviso can also start the scans, with the orchestrator. If your own pipeline al
 
 This requires a [Scan Setup](../security-scans/scan-setup.md), and:
 
-- At least one folder registered **through a connection**. From then on, every registered folder is scanned, including the ones registered by URL or from the pipeline. Until then, nothing is scanned on merge, and **Run AST** is off.
-- Conviso AST 4.2.0 or newer in the orchestrator pipeline. If you changed the orchestrator to set an asset id, remove it.
+- At least one folder registered **through a connection**. From then on, every registered folder is scanned, including the ones registered by URL. Until then, nothing is scanned on merge, and **Run AST** is off.
+- Conviso AST 4.2.0 or newer in the orchestrator pipeline.
+- An orchestrator file that uses the `asset_id` input. Conviso sends in it the ids of the assets to scan, and the file has to pass them on in `CONVISO_ASSET_ID`.
+
+The file in our orchestrator guides ([GitHub](../integrations/github-ast-orchestrator.md), [GitLab](../integrations/gitlab-ast-orchestrator.md), [Azure DevOps](../integrations/azure-devops-ast-orchestrator.md), and [Bitbucket](../integrations/bitbucket-ast-orchestrator.md)) already does this, so you have nothing to edit. If your file does not use `asset_id`, the scan names no folder and is refused: update the file. Do not write a fixed asset id in it.
 
 | Action | What is scanned |
 | :--- | :--- |
-| Merge into a branch covered by the setup | Every registered folder, in one run |
+| Merge into a branch covered by the setup | Every registered folder that is not archived, in one run |
 | **Run AST** on the asset of a folder | Only that folder |
 
-The code outside the registered folders is not scanned here either.
+Both also cover the [code outside the folders](#code-outside-the-folders).
 
 Whether **Run AST** is available on the asset of a folder depends on the connection and on the setup. When it is off, the tooltip of the button shows the reason:
 
@@ -494,10 +544,10 @@ Pull request scans of monorepos are turned on separately. Ask your account manag
 - The folders that the pull request changes are evaluated, each with the Security Gate of its own asset.
 - The check shows the worst result among them: failed, then warning, then not evaluated, then passed.
 - The summary, on the check or in a comment on the pull request, lists each folder under **Affected assets**, with its result and a link to the details of its scan.
-- A new finding outside every registered folder, such as in `infra/`, counts for **every** registered folder, because no asset would answer for it otherwise. It shows on the pull request, and is not added to any asset.
+- A new finding outside every registered folder, such as in `infra/`, counts for **every** registered folder. The pull request scan does not add it to any asset. The scan after the merge records it, as [Code outside the folders](#code-outside-the-folders) explains. The exception is a folder that looks like a project and is not registered, such as a new `services/catalog`: its findings count here for every registered folder, but no scan records them after the merge. [Register the folder](#register-the-folders) to give them an asset.
 - If no registered folder was changed and there is no new finding outside them, the check passes with **No asset affected**.
 
-At least one folder must be registered **through a connection**. From then on, every registered folder is covered, including the ones registered by URL or from the pipeline. See [Pull Request Scanning](../security-scans/pull-requests/pull-requests.md).
+At least one folder must be registered **through a connection**. From then on, every registered folder is covered, including the ones registered by URL. See [Pull Request Scanning](../security-scans/pull-requests/pull-requests.md).
 
 {/* monorepo-pr-scans on: end */}
 
@@ -551,13 +601,16 @@ Open **Inventory > Assets**, find the asset, and use **Actions**.
 | :--- | :--- | :--- |
 | Plan slot | Freed | Freed |
 | Findings | Kept, frozen | **Deleted** |
-| Scans at the root | Leave the folder out | No longer know the folder |
+| Scans that Conviso starts | Leave the folder out | Leave the folder out |
+| Your scans with `--folder` | Still run, but the asset accepts no new findings | Are refused, and nothing is scanned |
+| Your scans with several asset ids | Leave the folder out | Scan the other folders, and fail at the end |
+| Your scans inside the folder | Still run, but the asset accepts no new findings | Are refused |
 | Can it be undone? | Yes, if the plan has a free slot | No |
 | Last folder of the repository | The repository is still a monorepo | The repository is no longer a monorepo |
 
-Prefer **Archive** when the service is gone but its history matters. The other folders are not affected, and their scans go on.
+Prefer **Archive** when the service is gone but its history matters. The assets of the other folders are not affected.
 
-Only the scan at the root, or in a folder that holds registered folders, leaves an archived folder out. A scan that names it with `--folder`, or that runs inside it, still runs, although its asset accepts no new findings. Remove those scans from your pipelines.
+In both cases, update your pipelines: remove the folder from the commands that name it, and remove the scans that run inside it.
 
 Deleting takes some time to finish, because the findings are deleted first.
 
@@ -567,11 +620,12 @@ Deleting takes some time to finish, because the findings are deleted first.
 - There is no button to undo the declaration.
 - A folder cannot be inside another registered folder, and the folder of an asset cannot be changed.
 - Up to 100 folders can be registered at a time.
-- Code outside the registered folders is on no asset.
+- At the root, the scan and the Security Gate have to name the folders. No option covers all of them.
+- A folder that looks like a project and is not registered is on no asset. See [Code outside the folders](#code-outside-the-folders).
 - Two assets of a monorepo cannot be merged into one.
 - GitHub security alerts are not synchronized into a monorepo.
 - The folders marked in the Preview are a guess. Always check them.
-- In the JSON report of a scan of several folders, no field names the folder or the asset of a finding: read the folder from the path. A dependency finding of a shared file at the root, such as `package-lock.json`, is listed once for each folder.
+- In the JSON report of a scan of several folders, no field names the folder or the asset of a finding: read the folder from the path. A finding outside the folders, and a dependency finding of a shared file at the root, such as `package-lock.json`, are listed once for each folder.
 - The ids in the JSON report of a dry run do not all match those of a folder's asset. See [Dry run](#dry-run).
 
 ## Error messages
@@ -584,17 +638,25 @@ Deleting takes some time to finish, because the findings are deleted first.
 | `this asset is a folder of a repository declared as a monorepo, and scanning a folder alone requires Conviso AST 4.2.0 or newer: update the Conviso AST this pipeline runs` | Same as above. |
 | `validation failed: this asset is a folder of a repository declared as a monorepo, and scanning a folder alone requires Conviso AST 4.2.0 or newer: replace the Conviso CLI this pipeline runs with it` | This pipeline runs the old CLI (`convisocli`). Replace it with Conviso AST 4.2.0 or newer. Look for this message **in green pipelines too**: some commands of the old CLI show it and end with success. |
 | `Multiple assets found matching the URL ...` | Same cause: the old CLI found more than one folder and cannot choose. Replace it. Do not set an asset id instead, because the scan is refused then too. |
-| `... is declared as a monorepo and has no folder registered, and its root is never an asset.` | Usually, the API key has no access to the assets of the folders: check its access first. If the assets do not exist, register the folders. |
-| `MONOREPO - services/old: failed, not in this checkout (asset 3270)` | The folder was removed or renamed. Register the new folder, if there is one, and archive or delete the old asset. |
-| `--folder names services/nothing, which is not a folder of this checkout` | Fix the name of the folder. Nothing was scanned. |
+| `... is a monorepo, and folders of it are registered as assets on the Conviso Platform (...). Say what to cover: ...` | The command runs at the root and names no folder. Add `--folder` once for each folder, or give the asset ids. In the orchestrator, update the file, so that it uses `asset_id`. See [Scans on merge and Run AST](#scans-on-merge-and-run-ast). |
+| `services/orders: no asset registered for this folder of ... on the Conviso Platform, or none that this API key's Access reaches.` | [Register the folder](#register-the-folders). If it already has an asset, give the API key access to it. |
+| `... is declared as a monorepo and has no folder registered that this API key reads, and its root is never an asset.` | Usually, the API key has no access to the assets of the folders: check its access first. If the assets do not exist, register the folders. |
+| `--folder names folders of a monorepo, and ... is not one on the Conviso Platform.` | Register the folders first. If the whole repository is already an asset, it cannot be a monorepo: remove `--folder`. |
+| `--folder names folders of a monorepo, and the Conviso Platform cannot say whether ... is one: ...` | Read the reason at the end of the message. Usually, monorepo support is not on for your company: ask your account manager. |
+| `--folder names services/nothing, which is not a folder of this checkout` | Fix the name of the folder, or remove it from the command if it no longer exists. Nothing was scanned. |
 | `--folder names folders from the root of the repository, and ... is not one` | Run the command at the root of the repository. |
-| `... It was imported as one asset: drop --folder to scan it whole, on that asset.` | The whole repository is already an asset, so it cannot be a monorepo. Remove `--folder`. |
-| `... cannot declare ... as one: Company does not have access to monorepo support.` | Monorepo support is not on for your company. Ask your account manager. |
-| `the asset id given (...) is of no folder of ...` | Remove `CONVISO_ASSET_ID` or `--asset-id` from the pipeline. If the id is right, check that the API key has access to that asset. |
+| `MONOREPO - services/old: failed, not in this checkout (asset 3270)` | The folder was removed or renamed. Register the new folder, if there is one. Archive or delete the old asset, and remove its id from the command. |
+| `the asset id given (...) is of no folder of ...`<br />`none of the asset ids given (...) is of a folder of ...`<br />`Asset id ...: of no folder of ... that this API key reads` | Check the ids. If they are right, give the API key access to those assets. |
 | `the asset id given (...) is that of the folder ..., which is not below ...` | The scan runs in a folder that holds registered folders, such as `services`, with the asset id of a folder outside it. Run it at the root, or remove the id. |
+| `'...' is not a list of asset ids` | In `CONVISO_ASSET_ID`, separate the ids only by commas, without spaces: `3268,3269`. |
+| `--folder names the folders to cover, and so do the asset ids given (...)` | Keep only one of them. If you use `--folder`, check that the pipeline does not set `CONVISO_ASSET_ID`. |
+| `several asset ids were given (...), each of a folder of ..., and this run is inside one` | Run the command at the root, or remove the ids to scan only that folder. |
+| `several asset ids were given (...), which only the folders of a monorepo take` | The repository is not a monorepo. Give one id, or none. |
+| `Not scanned on any asset: services/catalog/.` | The folder looks like a project and is not registered. [Register it](#register-the-folders), and add it to the command. See [Code outside the folders](#code-outside-the-folders). |
+| `The files outside the registered folders are scanned on no asset, ...: the Conviso Platform does not list every registered folder to this API key` | The folders were scanned, but the code outside them was not. Ask a company Admin to check the [Conviso AST permissions](./user-management.md#conviso-ast-permissions) of the API key. |
+| `Outside every registered folder and not in this checkout, so not scanned` | The checkout does not have the whole repository. Check it out whole to scan the files that the message lists. Their findings stay as they are. |
 | `this sparse checkout leaves versioned files of ... out` | Check out the whole folder: `git sparse-checkout add <folder>`. |
 | `this api key may not write AST results to company ...` | Ask a company Admin for the **Write results to the platform** permission. |
-| `the platform refused to create its asset: ...` | Read the reason at the end of the message. It is usually the plan limit (`Asset limit reached`), the access of the API key, or a folder inside another one. |
 | `MONOREPO - Out of open files: scanned ... of ... folder(s), stopped before ...` | The runner ran out of open files. Raise its limit (`ulimit -n`) and run again. |
 
 ### On the Platform

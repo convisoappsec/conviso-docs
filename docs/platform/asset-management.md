@@ -78,7 +78,7 @@ You can create assets in different ways:
 2. Through integration with external scanners [click here](../integrations/integrations_intro.md);
 3. Manually through the Conviso Platform.
 
-To register the folders of a monorepo as separate assets, see [Set up a monorepo](./monorepo.md#register-the-folders).
+In a monorepo, a scan does not create the assets of the folders: register them on the Platform first. See [Set up a monorepo](./monorepo.md#register-the-folders).
 
 To manually create an asset through the platform, click **New** and choose the type of the asset, such as **Repository**. For a repository, start with the **Repository URL**. See [Registering a Repository](./repositories-and-branches.md#registering-a-repository).
 
