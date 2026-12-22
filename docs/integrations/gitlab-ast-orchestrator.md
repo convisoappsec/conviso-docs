@@ -262,7 +262,7 @@ Manual test (optional): on the orchestrator, **Build → Pipelines → New pipel
 | `unrecognized arguments: sh -c ...` | Missing `entrypoint: [""]` on the `convisoast` image |
 | Token / clone fails (HTTP 4xx) | `repo_full_name` not an imported asset for that API key/company; wrong environment (`CONVISO_API_KEY` vs `api_url`); GitLab integration not authorized |
 | `CONVISO_API_KEY` empty / auth errors on unprotected branch | Variable is **Protected** but Ref is not a protected branch — uncheck Protected or protect the branch |
-| Unreadable / HTML response from Platform | Use the API host (`api.*`), not `app.*` / `staging.*`. The template normalizes those hosts automatically |
+| Unreadable / HTML response from Platform | Use the API host (`api.*`), not `app.*` / `staging.*`. The template only converts `app.conviso.io` automatically |
 | Scanner missing `CONVISO_COMPANY_ID` | Manual run without `company_id` and without variable `CONVISO_COMPANY_ID` |
 | Wrong code scanned | Merge target / `branch` mismatch; confirm you merged into the configured target branch |
 
