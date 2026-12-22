@@ -446,6 +446,8 @@ The log lists this code in the line `Outside every registered folder`.
 WARNING - MONOREPO - Not scanned on any asset: services/catalog/. Each has a dependency manifest or a Dockerfile of its own and is not registered. Register it as a folder of the monorepo on the Conviso Platform for it to be scanned on its own asset.
 ```
 
+The findings that its files already have on other assets **stay open** until you register the folder, because no scan reads those files. While the repository has a folder like this, the findings of secrets in deleted files stay open too.
+
 A folder looks like a project when it has one of these:
 
 - A dependency file, such as `package.json`, `go.mod`, `pom.xml`, or `requirements.txt`. This includes shared libraries.
@@ -646,6 +648,7 @@ Deleting takes some time to finish, because the findings are deleted first.
 | `--folder names services/nothing, which is not a folder of this checkout` | Fix the name of the folder, or remove it from the command if it no longer exists. Nothing was scanned. |
 | `--folder names folders from the root of the repository, and ... is not one` | Run the command at the root of the repository. |
 | `MONOREPO - services/old: failed, not in this checkout (asset 3270)` | The folder was removed or renamed. Register the new folder, if there is one. Archive or delete the old asset, and remove its id from the command. |
+| `Registered on the Conviso Platform, but with no versioned file in this repository: services/old.` | The folder was removed or renamed. The scan continues. If it was renamed, register the new folder and archive the old asset. If it was removed, archive its asset. The message does not appear for archived assets. |
 | `the asset id given (...) is of no folder of ...`<br />`none of the asset ids given (...) is of a folder of ...`<br />`Asset id ...: of no folder of ... that this API key reads` | Check the ids. If they are right, give the API key access to those assets. |
 | `the asset id given (...) is that of the folder ..., which is not below ...` | The scan runs in a folder that holds registered folders, such as `services`, with the asset id of a folder outside it. Run it at the root, or remove the id. |
 | `'...' is not a list of asset ids` | In `CONVISO_ASSET_ID`, separate the ids only by commas, without spaces: `3268,3269`. |
