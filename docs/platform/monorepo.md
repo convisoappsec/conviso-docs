@@ -95,11 +95,11 @@ Registering folders **declares** the repository as a monorepo. From then on:
 | The whole repository is already an asset, active or archived | No. Converting it is not available yet. The only way is to delete that asset, which **also deletes its findings**. |
 | Two assets are in folders that sit one inside the other | No. Delete one of them first. |
 
-To find out, go to **Inventory > Assets**, set **Type** to **Repository**, and search for the name of the repository. An asset with a folder below its name is of that folder. An asset without one is of the whole repository. The folder only appears while the list is filtered by that type. Archived assets count too, and the list hides them by default.
+To find out, go to **Inventory > Assets**, set **Type** to **Repository**, and search for the name of the repository. An asset with a folder next to its URL is of that folder. An asset without one is of the whole repository. Archived assets count too, and the list hides them by default.
 
 <div style={{textAlign: 'center'}}>
 
-![List of assets filtered by type, with the folder of each asset below its name](../../static/img/platform/monorepo-asset-list.png "Each asset of a monorepo shows its folder below the name.")
+![List of assets, with the folder of each asset next to its URL](../../static/img/platform/monorepo-asset-list.png "Each asset of a monorepo shows its folder next to the URL.")
 
 </div>
 
