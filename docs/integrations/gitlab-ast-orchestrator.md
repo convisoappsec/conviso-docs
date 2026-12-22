@@ -153,9 +153,6 @@ run-ast-scan:
         https://app.conviso.io)
           export CONVISO_API_URL="https://api.conviso.io"
           ;;
-        https://staging.conviso.io)
-          export CONVISO_API_URL="https://api.staging.conviso.io"
-          ;;
       esac
     - export CONVISO_REPO_FULL_NAME="$repo_full_name"
     - |
