@@ -155,6 +155,18 @@ Changes apply to new MR events (open/update/reopen). Existing MRs update on the 
 2. Conviso enqueues a differential scan for the head commit.
 3. Results are reported back to the merge request (status / notes).
 
+### Blocking the merge
+
+By default, a failed [Security Gate](../security-scans/security-gate.md) appears on the merge request, but anyone can still merge it. To block the merge, open the project in GitLab, go to **Settings > Merge requests**, and select **Pipelines must succeed**.
+
+:::caution Fix the code instead of running the pipeline again
+The result goes to the commit and to the merge request pipelines that already exist for it. A pipeline created after the result does not receive it, so it can allow the merge. When the Security Gate fails, fix the problem and push a new commit.
+:::
+
+:::caution Merge requests from forks
+The pipeline of a merge request that comes from a fork runs in the fork, and the result does not reach it. A failed Security Gate does not block that merge, even with **Pipelines must succeed**. Check the result before you merge.
+:::
+
 ### Example – feedback on the merge request
 
 After the scan finishes, Conviso can post an **MR note** with a summary of findings:
