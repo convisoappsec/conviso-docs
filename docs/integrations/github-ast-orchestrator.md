@@ -205,9 +205,6 @@ jobs:
             https://app.conviso.io)
               export CONVISO_API_URL="https://api.conviso.io"
               ;;
-            https://staging.conviso.io)
-              export CONVISO_API_URL="https://api.staging.conviso.io"
-              ;;
           esac
           case "${ASSET_ID:-}" in
             ""|none|0) unset CONVISO_ASSET_ID || true ;;
