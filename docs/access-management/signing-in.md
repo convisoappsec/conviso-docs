@@ -36,19 +36,29 @@ An administrator sets it up in **Integrations > Authentication**. See [Google](.
 
 **Continue with Google** and **Continue with Microsoft** need no setup by your company. Before using them:
 
-- **You need an account in the Conviso Platform.** The buttons do not create one. If you do not have an account, ask an administrator of your company for an invitation. See [Users and Access](./users-and-access.mdx).
-- **The email has to be the same.** The Google or Microsoft account must use the email of your Conviso Platform account.
+- **Access comes from an invitation.** If you were invited, the button takes you straight to the company that invited you, and the link in the invitation email stops working. Without an invitation, you get an account with no access to any company, and a page asks you to talk to your administrator. See [Users and Access](./users-and-access.mdx).
+- **The email has to be the same.** The Google or Microsoft account must use the email of your Conviso Platform account or of your invitation. With another email, you are treated as another person.
 - **Microsoft accepts work accounts only.** Personal accounts, such as `outlook.com` and `hotmail.com`, are not accepted.
 
 ### The first time {#first-time}
 
-The first time you use each button, you confirm that the account is yours:
+The first time you use each button, the Google or Microsoft account is linked to your Conviso Platform account. What happens depends on whether the provider confirms that the email is yours:
+
+| Your account | First sign-in |
+| --- | --- |
+| Gmail or Google Workspace | You are signed in right away. |
+| Microsoft work account, when Microsoft confirms that your company owns the email domain | You are signed in right away. |
+| Any other, such as a Google account created with an email from another provider | You confirm by email. |
+
+To confirm by email, you need to already have an account in the Conviso Platform:
 
 1. Click **Continue with Google** or **Continue with Microsoft** and sign in there.
 2. The platform sends a link to the email of your Conviso Platform account. Open it to link the two accounts.
 3. You are signed in. From then on, the button takes you straight to the platform.
 
-![Confirm your Google account](../../static/img/signing-in/login-confirm-google.png "The confirmation page shown on the first sign-in with Google.")
+If you were invited and have not accepted yet, use the link in the invitation email instead.
+
+![Confirm your Google account](../../static/img/signing-in/login-confirm-google.png "The confirmation page shown when Google does not confirm that the email is yours.")
 
 After the accounts are linked, you receive a message saying that the Google or Microsoft account can now be used to sign in.
 
@@ -79,7 +89,7 @@ The names are similar, but they are different things:
 | --- | --- | --- |
 | Set up by | Nobody: they are ready to use | An administrator, in **Integrations > Authentication** |
 | Who controls access | The invitation and access given in the Conviso Platform | Your company's identity provider |
-| Creates the account on the first login | No | Yes |
+| Creates the account on the first login | Yes, with no access to any company until there is an invitation | Yes |
 | Teams and access profiles from the identity provider | No | Yes, with group and role mapping |
 | Two-factor authentication | The Conviso Platform code, when enabled | Your identity provider's |
 
@@ -87,7 +97,8 @@ The names are similar, but they are different things:
 
 | Symptom | What to do |
 | --- | --- |
-| "We could not sign you in. Use your password or ask your company for an invite." | There is no account ready for that email. Check that the Google or Microsoft account uses the same email as your Conviso Platform account. If you have an account and have not used your password for a long time, sign in with the password once and try the button again. |
+| "Your account currently has no access configured." | You signed in, but no company has given you access yet. Ask an administrator of your company for an invitation. If you already have an account, check that the Google or Microsoft account uses the same email. |
+| "We could not sign you in with this account." | Your company may require SSO: use **SSO access**. If you were invited, use the link in the invitation email. If you have an account and have not used your password for a long time, sign in with the password once and try the button again. |
 | The confirmation email did not arrive | Check the spam folder, then use the link on the confirmation page to send it again. |
 | The confirmation link expired | Go back to the login page and click the button again to receive a new link. |
 | "The sign in with Google was not completed." or "The sign in with Microsoft was not completed." | The sign-in was cancelled at the provider. Click **Back to sign in** and try again. |
