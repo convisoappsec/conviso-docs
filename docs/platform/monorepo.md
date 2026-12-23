@@ -237,6 +237,8 @@ The scans that Conviso starts after a merge include the new folder on their own.
 
 - A folder cannot be inside another registered folder. Choose `services/auth` or `services/auth/api`, not both.
 - The root of the repository cannot be an asset.
+- A folder that is a git submodule is not scanned as a folder of the monorepo, even when the checkout initializes it: the scan fails for that folder. A submodule is a repository of its own, so run `conviso ast run` inside it to scan it as one.
+- A folder that is a symbolic link counts as missing from the repository. Register the folder that it points to.
 - The folder of an asset cannot be changed. If a folder was renamed, register the new one and archive or delete the old one.
 - You can register up to 100 folders at a time. For more, repeat the registration.
 
@@ -561,6 +563,13 @@ In the example, `package-lock.json` is at the root and is shared by both service
 
 If each service has its own lock file and there is none at the root, each asset shows only its own packages.
 
+Some files that set dependency versions are not read, in a monorepo or in any other repository:
+
+- **Gradle version catalog** (`gradle/libs.versions.toml`): a dependency declared through it, such as `libs.jackson.databind`, is not picked up from the build file. Dependencies written as `group:artifact:version` in the build file are.
+- **`go.work`**: the versions listed are the ones in each `go.mod`, so a `replace` written in `go.work` is not applied.
+- **.NET `Directory.Packages.props`**: a package that takes its version from it is listed without a version and gets no vulnerability finding. To have it checked, commit the `packages.lock.json` of the project, which NuGet writes when `RestorePackagesWithLockFile` is `true`.
+- **`uv.lock`**: the scan reads `pyproject.toml`, so a dependency declared there with a range, such as `requests>=2.0`, is listed without a version and gets no vulnerability finding. To have it checked, run `uv export -o requirements.txt` in the folder of the project before the scan.
+
 ## Third-party scanners
 
 A project of another scanner can also point to a folder. This is available for Checkmarx, Dependency-Track, Fortify, Snyk, SonarCloud, SonarQube, and Veracode.
@@ -648,7 +657,7 @@ Deleting takes some time to finish, because the findings are deleted first.
 | `--folder names folders of a monorepo, and the Conviso Platform cannot say whether ... is one: ...` | Read the reason at the end of the message. Usually, monorepo support is not on for your company: ask your account manager. |
 | `--folder names services/nothing, which is not a folder of this checkout` | Fix the name of the folder, or remove it from the command if it no longer exists. Nothing was scanned. |
 | `--folder names folders from the root of the repository, and ... is not one` | Run the command at the root of the repository. |
-| `MONOREPO - services/old: failed, not in this checkout (asset 3270)` | The folder was removed or renamed. Register the new folder, if there is one. Archive or delete the old asset, and remove its id from the command. |
+| `MONOREPO - services/old: failed, not in this checkout (asset 3270)` | The folder was removed or renamed, or it is a [symbolic link](#rules-for-folders). Register the new folder, or the one that the link points to. Archive or delete the old asset, and remove its id from the command. |
 | `Registered on the Conviso Platform, but with no versioned file in this repository: services/old.` | The folder was removed or renamed. The scan continues. If it was renamed, register the new folder and archive the old asset. If it was removed, archive its asset. The message does not appear for archived assets. |
 | `the asset id given (...) is of no folder of ...`<br />`none of the asset ids given (...) is of a folder of ...`<br />`Asset id ...: of no folder of ... that this API key reads` | Check the ids. If they are right, give the API key access to those assets. |
 | `the asset id given (...) is that of the folder ..., which is not below ...` | The scan runs in a folder that holds registered folders, such as `services`, with the asset id of a folder outside it. Run it at the root, or remove the id. |
