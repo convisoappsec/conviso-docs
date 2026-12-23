@@ -108,6 +108,10 @@ The Selection Form showing the projects registered in SonarQube Cloud will appea
 
 **Obs: Currently, when you select and import a project from SonarQube Cloud, an asset will be created for each branch that you choose to import.**
 
+:::info Monorepos
+When several projects of SonarQube Cloud share one repository, fill in **Repository** and then **Folder** for each one, such as `services/auth`. Each project then reports to the asset of its folder. In a repository declared as a monorepo, the folder is required. See [Set up a monorepo](../platform/monorepo.md#third-party-scanners).
+:::
+
 ## General Information on Operation
 
 In this section, we will address crucial information about the integration's operation. This includes details about the synchronization process, as well as the status mapping between the involved platforms.

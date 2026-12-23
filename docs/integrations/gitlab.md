@@ -243,7 +243,7 @@ If this pipeline also uploads the scan (Dependency-Track, Fortify, and similar),
 - `integration`: The name of the integration as specified in Conviso's GraphQL schema (e.g., `FORTIFY`, `CHECKMARX`, `DEPENDENCY_TRACK`). Use `SALT_SECURITY` for Salt Security.
 - `repository_url`: The repository this scan belongs to. Optional; it defaults to the GitLab project the pipeline runs in — see [Repository and branch](#repository-and-branch) below. Not sent for `SALT_SECURITY`.
 - `branch`: The branch this scan covers. Optional; it defaults to the branch that triggered the run.
-- `subproject_path`: Folder inside the repository this scanner project covers (monorepo). Optional; only sent together with a repository URL. Use a distinct path per include when two scanner projects share the same repository and branch.
+- `subproject_path`: Folder inside the repository this scanner project covers, in a [monorepo](../platform/monorepo.md#third-party-scanners). Optional; only sent together with a repository URL. Use a distinct path per include when two scanner projects share the same repository and branch.
 
 **Outputs**: the job writes `CONVISO_SYNC_ASSET_ID` and `CONVISO_SYNC_ASSET_NAME` to `conviso-sync.env` in the job workspace. That file is not a job artifact. Later jobs do not see those variables unless you publish the dotenv on `conviso-sync` after the include.
 

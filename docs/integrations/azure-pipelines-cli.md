@@ -229,6 +229,7 @@ steps:
 - COMPANY_ID: Your company ID in the Conviso Platform.
 - REPOSITORY_URL: The repository this scan belongs to. Optional; it defaults to the repository the pipeline checked out — see [Repository and branch](#repository-and-branch) below.
 - BRANCH: The branch this scan covers. Optional; it defaults to the branch the build is for.
+- SUBPROJECT_PATH: The folder of the repository this scanner project covers, such as `services/auth`. Optional; use it in a [monorepo](../platform/monorepo.md#third-party-scanners), with one task for each project. Only sent together with a repository. Write it without a leading `./` or a slash at either end.
 
 **Expected Behaviors**:
 - **Importing a New Project**: If the external scanner's project does not exist in the Conviso Platform, it will be imported as a new asset.

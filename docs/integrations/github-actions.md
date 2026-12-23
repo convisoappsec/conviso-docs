@@ -359,6 +359,7 @@ jobs:
 - company-id: Your company ID in the Conviso Platform.
 - repository-url: The repository this scan belongs to. Optional; it defaults to the repository the workflow runs in — see [Repository and branch](#repository-and-branch) below.
 - branch: The branch this scan covers. Optional; it defaults to the branch that triggered the run.
+- subproject-path: The folder of the repository this scanner project covers, such as `services/auth`. Optional; use it in a [monorepo](../platform/monorepo.md#third-party-scanners), with one step for each project. Only sent together with a repository.
 
 **Outputs**: the action exposes `asset-id` and `asset-name`, so a later step can reference the asset it associated.
 

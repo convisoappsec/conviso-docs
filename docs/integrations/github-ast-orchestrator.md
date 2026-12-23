@@ -63,6 +63,15 @@ You need:
 Each GitHub organization has its own setup in [Scan Setup](../security-scans/scan-setup.md), with its own orchestrator settings, and Conviso dispatches the workflow with that organization's installation. Keep the orchestrator repository in the same installation as the target repositories, and configure an orchestrator in the setup of each organization whose repositories you want to scan.
 :::
 
+:::info Monorepos
+To scan a [monorepo](../platform/monorepo.md#scans-on-merge-and-run-ast), the orchestrator needs:
+
+- Conviso AST **4.2.0 or newer**. The `latest` tag used in this guide already covers it once your runner pulls the image again.
+- A workflow file that uses the `asset_id` input, as the one in this guide does. After a merge, Conviso sends in it the ids of the assets of the registered folders, separated by commas. If your file does not use `asset_id`, the scan is refused: update it with the one in this guide.
+
+Do not write a fixed asset id in the file. In a manual run, fill in `asset_id` yourself, with the ids separated by commas and without spaces.
+:::
+
 | Term | Exact meaning |
 | --- | --- |
 | **Orchestrator repository** | GitHub repo that contains `.github/workflows/ast.yml`. Conviso triggers this repo only. |

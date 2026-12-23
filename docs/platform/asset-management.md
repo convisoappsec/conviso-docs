@@ -14,7 +14,8 @@ By utilizing Asset Management, you gain control and visibility over all asset
 :::info
 Source-code assets are listed under **Inventory > Assets > Repositories**: one asset represents one
 repository, and each branch is tracked inside it, with vulnerabilities and scans attributed per
-branch. See [Repositories and Branches](./repositories-and-branches.md) for how that works.
+branch. See [Repositories and Branches](./repositories-and-branches.md) for how that works. In a
+monorepo, each registered folder is an asset instead. See [Set up a monorepo](./monorepo.md).
 Everything described on this page still applies to your assets.
 :::
 
@@ -42,6 +43,8 @@ This page displays an overview of registered assets, with the following informa
 - **Teams**: Teams that have access to the asset.
 - **Last Updated**: Referring to the last time the asset was updated.
 - **Actions**: Available actions for managing individual assets, such as editing asset details or deleting an asset.
+
+When you filter the list by the **Repository** type, the asset of a folder of a [monorepo](./monorepo.md) shows that folder below its name.
 
 The list is sorted by Risk Score by default, but you can also sort by Id, Name, Business Impact, and Last Updated. To do this, click on the icon that appears when you hover over one of the column headers:
 
@@ -75,13 +78,9 @@ You can create assets in different ways:
 2. Through integration with external scanners [click here](../integrations/integrations_intro.md);
 3. Manually through the Conviso Platform.
 
-To manually create an asset through the platform, click on **New Asset (1)** and then **Manual (2)**:
+In a monorepo, a scan does not create the assets of the folders: register them on the Platform first. See [Set up a monorepo](./monorepo.md#register-the-folders).
 
-<div style={{textAlign: 'center'}}>
-
-![img](../../static/img/platform/asset-management-img5.png "Asset Management.")
-
-</div>
+To manually create an asset through the platform, click **New** and choose the type of the asset, such as **Repository**. For a repository, start with the **Repository URL**. See [Registering a Repository](./repositories-and-branches.md#registering-a-repository).
 
 An asset can be an application of your company, so let's call it **"My Application" (1)**. Then, fill in the fields "Business Impact" (which indicates the asset's impact on your business), "Data Classification" (which indicates the sensitivity of the data), and "Attack Surface" (which indicates whether the application is exposed to the internet or not) **(2)**. Finally, click **Create a new asset (3)**:
 
