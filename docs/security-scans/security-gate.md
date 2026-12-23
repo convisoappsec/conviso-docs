@@ -78,7 +78,7 @@ Within the number allowed, the severity passes, whatever the age of its vulnerab
 With **Added by the pull request**, a severity that has days set only warns on pull requests: the findings it counts are new, so they are never that old.
 :::
 
-In the asset rule and in the execution details, these fields are called **Max vulnerabilities allowed** and **Max days to fix**.
+In the asset rule, these fields are called **Max vulnerabilities allowed** and **Max days to fix**. In the execution details, they are **Threshold** and **Max days to fix**.
 
 ### Asset Rules
 
