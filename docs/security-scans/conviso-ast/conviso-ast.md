@@ -260,7 +260,7 @@ conviso sast run
 
 ### `conviso sca run`
 
-Software Composition Analysis of your dependency manifests (for example `package-lock.json`, `Gemfile.lock`, `requirements.txt`, `go.sum`, `pom.xml`).
+Software Composition Analysis of your dependency manifests (for example `package-lock.json`, `Gemfile.lock`, `requirements.txt`, `go.mod`, `pom.xml`).
 
 ```bash
 conviso sca run --repository-dir .
