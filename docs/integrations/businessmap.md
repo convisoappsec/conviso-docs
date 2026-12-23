@@ -97,6 +97,8 @@ With **Custom Configuration**, you can specifically link a Conviso Platform asse
 
 **Step 9 -** Select the **Conviso Platform Asset** you want to associate with your **BusinessMap Workspace**, **BusinessMap Board**, **BusinessMap Workflow**, and finally **BusinessMap Lane**.
 
+To send only the vulnerabilities of some [branches](../platform/asset-management.md#branches) of a repository, choose them in **Branches**. If you leave it empty, the configuration covers every branch that does not have its own.
+
 ![img](../../static/img/businessmap-img8-a.png  'A screenshot of a Conviso Platform screen for integration with BusinessMap.')
 
 **Step 10 -** Consider the following in order to map Conviso Platform statuses to BusinessMap statuses: **Identified status (1)** is required to map the vulnerabilities from Conviso Platform to BusinessMap, while **other fields (2)** are optional. After mapping all the statuses, click on the **Save button (3)**.

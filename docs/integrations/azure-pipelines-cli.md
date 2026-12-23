@@ -277,7 +277,7 @@ repositories. The task warns you in the pipeline log when that happens, and the 
 
 The asset this task reports to becomes — or joins — the repository at that address, and the
 findings appear under the branch above. See
-[Repositories and Branches](../platform/repositories-and-branches.md#how-your-assets-become-repositories).
+[How your assets become repositories](../platform/asset-management.md#how-your-assets-become-repositories).
 
 ## Troubleshooting
 If you encounter authentication issues after loading the ```CONVISO_API_KEY``` variable, please ensure it has been properly loaded within the environment session of all tasks utilizing the CLI.

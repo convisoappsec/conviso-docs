@@ -105,7 +105,7 @@ The Selection Form showing the projects registered in Checkmarx One will appear 
 2. Select which projects to import.
 3. Click on the Add button at the top of the form.
 
-**Obs: Currently, when you select and import a project from Checkmarx, an asset will be created for each existing branch in that project in Checkmarx, and the vulnerabilities present in the latest scan of each branch will be imported.**
+In **Repository**, enter the repository of each project, such as `github.com/acme/shop`. In **Branches**, choose the branches to import. The vulnerabilities go to that repository, under each branch. See [Branches](../platform/asset-management.md#branches).
 
 :::info Monorepos
 When several projects of Checkmarx share one repository, fill in **Repository** and then **Folder** for each one, such as `services/auth`. Each project then reports to the asset of its folder. In a repository declared as a monorepo, the folder is required. See [Set up a monorepo](../platform/monorepo.md#third-party-scanners).

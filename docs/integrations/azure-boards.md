@@ -177,6 +177,8 @@ With **Custom Configuration**, you can specifically link a Conviso Platform asse
 **Step 6 -** Select the **Conviso Platform Asset** you want to associate with your
 **Azure Boards Project**, **Team**, **Board**, **Work Item Type**, and finally the **Lane**.
 
+To send only the vulnerabilities of some [branches](../platform/asset-management.md#branches) of a repository, choose them in **Branches**. If you leave it empty, the configuration covers every branch that does not have its own.
+
 <div style={{textAlign: 'center'}}>
 
 ![img](../../static/img/azure-boards/azure-add-custom-config.png)

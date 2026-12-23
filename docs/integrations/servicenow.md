@@ -118,7 +118,7 @@ Before starting the integration in Conviso Platform, you need to configure an OA
 
 **Step 6** - In the **Add new Project** modal, configure the following fields in order:
 
-1. **Asset**: Select the Asset in Conviso Platform that you want to associate with a ServiceNow project.
+1. **Asset**: Select the Asset in Conviso Platform that you want to associate with a ServiceNow project. To send only the vulnerabilities of some [branches](../platform/asset-management.md#branches) of a repository, choose them in **Branches**. If you leave it empty, the configuration covers every branch that does not have its own.
 
 2. **ServiceNow Project**: Select the ServiceNow project (e.g., Incident, Problem, Change Request, or custom projects that extend the `task` table).
 
