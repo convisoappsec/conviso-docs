@@ -116,7 +116,7 @@ Fill in the **Business Impact**, **Attack Surface** and **Data Classification** 
 Points to keep in mind:
 
 * Each tag can belong to only one policy.
-* When the tags of an asset match more than one policy, the platform asks which one to apply.
+* When the tags of an asset match more than one policy, the platform asks which one to apply. Without a choice, the first active policy by name applies.
 * Deleting a policy does not change the assets that already received its parameters. They are evaluated again the next time their tags change.
 
 ## Auto-fix
