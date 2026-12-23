@@ -51,24 +51,34 @@ There are two main configuration models:
 
 Use the global rule to define the default company-wide baseline.
 
-1. Navigate to **Policies**.
-2. Locate the **Security Gate (Global)** section.
-3. Configure each severity level with:
-   * **Max Vulnerabilities Allowed**
-   * **Max Days to Fix**
-4. Click **Save Policies**.
+1. In the side menu, open **Risks**, click **Policies** and select **Security Gate**.
+2. Under **Limits by severity**, set for each severity:
+   * **Open allowed**: how many open vulnerabilities are allowed. Leave it empty for no limit.
+   * **Blocks after (days)**: how old a vulnerability can be before the severity blocks. Leave it empty to block at once.
+3. Under **Pull requests**, choose the [target branches](#pull-request-target-branches) and the **Findings that count**:
+   * **Added by the pull request**: findings already in the branch do not count.
+   * **Added and already in the branch**: findings already in the branch count as well.
+4. Under **Pipelines**, choose the [branches](#pipeline-branches) the rule applies to.
+5. Click **Save changes**.
 
-<div style={{textAlign: 'center'}}>
+![Security Gate policy with the limits by severity, the pull request branches and the pipeline branches](../../static/img/screenshots/policies-security-gate-20261222-144656.png "The global Security Gate rule in Policies. The What happens column describes the effect of each limit.")
 
-![Global Security Gate Configuration](../../static/img/security-gate-global-config.png "Global Security Gate Configuration")
+The **What happens** column describes each limit as you set it:
 
-</div>
+| Open allowed | Blocks after (days) | Result |
+| --- | --- | --- |
+| Empty | Any | The severity is not evaluated |
+| `0` | Empty | `Failed` if there is any vulnerability |
+| `5` | Empty | `Failed` above 5 |
+| `5` | `30` | Above 5, `Warning` until one of the vulnerabilities is older than 30 days, then `Failed` |
 
-Practical interpretation:
+Within the number allowed, the severity passes, whatever the age of its vulnerabilities.
 
-* if the number of vulnerabilities stays within the allowed threshold, the rule can pass;
-* if the count exceeds the threshold but none are overdue, the result may become `Warning`;
-* if vulnerabilities exceed the allowed aging window, the result becomes `Failed`.
+:::note
+With **Added by the pull request**, a severity that has days set only warns on pull requests: the findings it counts are new, so they are never that old.
+:::
+
+In the asset rule, these fields are called **Max vulnerabilities allowed** and **Max days to fix**. In the execution details, they are **Threshold** and **Max days to fix**.
 
 ### Asset Rules
 
@@ -143,31 +153,37 @@ Pull requests into other branches are still scanned, and their findings are stil
 
 Where to configure it:
 
-* **Global rule**: in **Policies**, under **Security Gate (Global)** → **Pull Request Settings**.
+* **Global rule**: in **Policies** > **Security Gate**, under **Pull requests**.
 * **Asset rule**: in the asset's **Asset Rule Configuration** dialog, under the same settings.
 
 Both screens are shown in [Global Rule Configuration](#global-rule-configuration) and [Asset Rules](#asset-rules).
 
-The settings:
+In the global rule, select **Only these branches** to show the settings. With **Every branch**, the gate applies to every target branch.
 
-* **Target branches**: a regular expression matched against the **whole** name of the pull request's target branch. Use `release/.*` to match `release/1.0`: `release/*` does not match it. Combine branches with `|`, for example `release/.*|hml`.
-* **Apply to the repository's default branch**: gates pull requests into the asset's default branch. It adds to the pattern: with both set, the gate applies to branches that match the pattern and to the default branch.
+* **Other branches** (**PR target branches** in the asset rule): a regular expression matched against the **whole** name of the pull request's target branch. Use `release/.*` to match `release/1.0`: `release/*` does not match it. Combine branches with `|`, for example `release/.*|hml`.
+* **Default branch of the repository** (**Apply to the repository's default branch** in the asset rule): gates pull requests into the asset's default branch. It adds to the pattern: with both set, the gate applies to branches that match the pattern and to the default branch.
 
 How the settings combine:
 
-| Target branches | Default branch option | The gate applies to |
+| Branch pattern | Default branch option | The gate applies to |
 | --- | --- | --- |
-| Empty | Off | Every target branch (default behavior) |
+| Empty | Off | Every target branch (default behavior). In the global rule, this is **Every branch** |
 | `release/.*\|hml` | Off | Branches matching the pattern |
 | Empty | On | The default branch only |
 | `release/.*\|hml` | On | Branches matching the pattern, plus the default branch |
 
 Points to keep in mind:
 
-* The filter applies only to **PR Scanning**. Security Gate runs from the CLI, CI/CD pipelines and post-merge scans are not affected.
+* The filter applies only to **PR Scanning**. CI/CD pipelines have [their own](#pipeline-branches), and the gate that runs after a scan ignores both.
 * An asset rule replaces the global rule entirely, including these settings. An asset that already has its own rule does not inherit the global target branches.
 * With the default branch option on, an asset whose default branch is not known is gated on every target branch.
 * If a pull request's target branch changes, it is scanned again for the new target branch, and its check follows the new target.
+
+### Pipeline Branches
+
+By default, the Security Gate applies to a pipeline on any branch. To limit it in the global rule, open **Policies** > **Security Gate** and, under **Pipelines**, select **Only these branches**. The default branch and the pattern work as in [Pull Request Target Branches](#pull-request-target-branches).
+
+On other branches, the pipeline passes with a warning. When the pipeline does not tell which branch it is building, the gate applies.
 
 ## Monitoring Security Gate in the Web Interface
 
