@@ -160,7 +160,7 @@ Both screens are shown in [Global Rule Configuration](#global-rule-configuration
 
 In the global rule, select **Only these branches** to show the settings. With **Every branch**, the gate applies to every target branch.
 
-* **Other branches** (**Target branches** in the asset rule): a regular expression matched against the **whole** name of the pull request's target branch. Use `release/.*` to match `release/1.0`: `release/*` does not match it. Combine branches with `|`, for example `release/.*|hml`.
+* **Other branches** (**PR target branches** in the asset rule): a regular expression matched against the **whole** name of the pull request's target branch. Use `release/.*` to match `release/1.0`: `release/*` does not match it. Combine branches with `|`, for example `release/.*|hml`.
 * **Default branch of the repository** (**Apply to the repository's default branch** in the asset rule): gates pull requests into the asset's default branch. It adds to the pattern: with both set, the gate applies to branches that match the pattern and to the default branch.
 
 How the settings combine:
