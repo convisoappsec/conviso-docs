@@ -92,6 +92,8 @@ Blocks the scan when it finds a dependency your company does not allow. An asset
 
 Without a version, every version of the package is denied. A scan that finds a denied package ends with code `10`.
 
+Pull request scans run by Conviso do not check denied packages.
+
 ## Vulnerability Remediation SLA
 
 Sets the days to fix a vulnerability, by its severity and the business impact of the asset. Leave a field empty to set no deadline for that combination.
