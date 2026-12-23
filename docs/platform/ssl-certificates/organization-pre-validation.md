@@ -56,7 +56,8 @@ EV pre-validations.
 | Request, **Check now**, **Request again**, **Reject** and **Revoke** | Users who can manage certificates |
 
 Requesting, rejecting and revoking also require being signed in to the portal with two-factor authentication
-(or through your company's single sign-on). They are not available through an API key.
+(or through your company's single sign-on). Signing in with Google or Microsoft
+[does not replace it](../../access-management/signing-in.md#two-factor-authentication). They are not available through an API key.
 
 ## Choosing the Type {#choose-the-type}
 

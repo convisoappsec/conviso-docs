@@ -245,7 +245,9 @@ and switch off each of them on its own.
 To create a server credential, edit its domains, switch its pre-validation or generate an EAB, your user account must have
 two-factor authentication enabled, or you must sign in through your company's SSO. Without it, the
 platform refuses the request with "Managing ACME credentials and EABs requires signing in to the
-portal with two-factor authentication". Requests made with an API key cannot do it either. Company administrators are notified each time an EAB is generated.
+portal with two-factor authentication". Signing in with
+Google or Microsoft [does not replace it](../../access-management/signing-in.md#two-factor-authentication).
+Requests made with an API key cannot do it either. Company administrators are notified each time an EAB is generated.
 :::
 
 :::danger The key is shown only once
