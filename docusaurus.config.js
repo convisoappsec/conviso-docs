@@ -229,6 +229,17 @@ async function proxyPlugin() {
           require.resolve('plugin-image-zoom'),
           {},
         ],
+        [
+          '@docusaurus/plugin-client-redirects',
+          {
+            redirects: [
+              {
+                from: '/platform/repositories-and-branches',
+                to: '/platform/asset-management',
+              },
+            ],
+          },
+        ],
         
         ...graphqlDocsPlugin,
 

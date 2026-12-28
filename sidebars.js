@@ -207,7 +207,6 @@ module.exports = {
             'platform/requirements',
             'platform/security-gate',
             'platform/asset-management',
-            'platform/repositories-and-branches',
             'platform/monorepo',
             {
               type: "category",

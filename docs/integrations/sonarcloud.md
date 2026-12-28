@@ -106,7 +106,7 @@ The Selection Form showing the projects registered in SonarQube Cloud will appea
 3. Select which branch from project you want to import
 4. Click on the Add button at the top of the form.
 
-**Obs: Currently, when you select and import a project from SonarQube Cloud, an asset will be created for each branch that you choose to import.**
+In **Repository**, enter the repository of each project, such as `github.com/acme/shop`. In **Branches**, choose the branch to import, or type its name if the project has none. The vulnerabilities go to that repository, under that branch. See [Branches](../platform/asset-management.md#branches).
 
 :::info Monorepos
 When several projects of SonarQube Cloud share one repository, fill in **Repository** and then **Folder** for each one, such as `services/auth`. Each project then reports to the asset of its folder. In a repository declared as a monorepo, the folder is required. See [Set up a monorepo](../platform/monorepo.md#third-party-scanners).

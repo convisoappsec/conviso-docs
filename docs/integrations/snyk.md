@@ -98,7 +98,10 @@ To link Snyk targets to Conviso Platform assets:
 1. On the Configuration step, click **Add Project**.
 2. In the dialog, select a Snyk **Organization** from the dropdown. The list is loaded directly from Snyk.
 3. Optionally, search by project name to filter the list.
-4. Select one or more projects using the checkboxes, then click **Add**. Or click **Add all** to import every project in the selected organization (the import runs page-by-page in the background).
+4. Select one or more projects using the checkboxes.
+5. Check the **Repository** of each project. When Snyk already knows it, the field comes filled in.
+6. In **Branch**, choose the branch to import, or type its name. The vulnerabilities go to that [branch](../platform/asset-management.md#branches) of the repository.
+7. Click **Add**.
 
 ![Snyk integration — Add Project dialog](/img/snyk/04-add-project.png)
 
@@ -110,7 +113,7 @@ The import runs **asynchronously** in the background. You will see the toast: _"
 
 For each Snyk project, the platform:
 
-- Creates (or finds) a Conviso Asset matching the project's name.
+- Creates (or finds) the asset of the repository.
 - Links it to the corresponding Snyk project.
 - Immediately triggers a sync to fetch issues from Snyk.
 

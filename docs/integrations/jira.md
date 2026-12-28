@@ -79,6 +79,8 @@ To seamlessly integrate Conviso Platform with Jira, follow these step-by-step pr
 
 **Step 6** - Finally, to add a new project, select the **Asset** in Conviso Platform that you want to associate with your **Jira Project**. Then, choose the appropriate **Jira Issue Type** and **map the Conviso Platform statuses to the corresponding Jira statuses**. Once everything is configured, click **Save**.
 
+To send only the vulnerabilities of some [branches](../platform/asset-management.md#branches) of a repository, choose them in **Branches**. If you leave it empty, the configuration covers every branch that does not have its own.
+
 <div style={{textAlign: 'center'}}>
 
 ![img](../../static/img/jira/jira-img6.png  'A screenshot of a Conviso Platform screen for integration with Jira.')

@@ -26,6 +26,7 @@
     "@algolia/client-search": "^5.38.0",
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/logger": "^3.10.2",
+    "@docusaurus/plugin-client-redirects": "^3.10.2",
     "@docusaurus/plugin-content-docs": "^3.10.2",
     "@docusaurus/plugin-ideal-image": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",

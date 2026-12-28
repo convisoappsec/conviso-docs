@@ -48,3 +48,8 @@
 .api-operation-examples__prerequisite p {
   margin: 0.25rem 0 0;
 }
+
+/* Anchors kept from old addresses: stop below the fixed navbar, as headings do */
+.markdown a[id]:empty {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
+}

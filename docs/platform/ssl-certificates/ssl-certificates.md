@@ -217,9 +217,7 @@ takes longer.
 
 ## Related Areas
 
-- [Asset Management](../asset-management.md) — the asset list, filters and export flows that also
-  cover your certificates.
-- [Repositories and Branches](../repositories-and-branches.md) — the repository asset type.
+- [Asset Management](../asset-management.md) — the other types of assets and their list.
 - [User Management](../user-management.md) — access profiles and the permissions described above.
 
 ## Support
