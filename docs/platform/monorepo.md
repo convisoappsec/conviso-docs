@@ -548,8 +548,9 @@ Pull request scans of monorepos are turned on separately. Ask your account manag
 - The folders that the pull request changes are evaluated, each with the Security Gate of its own asset.
 - The check shows the worst result among them: failed, then warning, then not evaluated, then passed.
 - The summary, on the check or in a comment on the pull request, lists each folder under **Affected assets**, with its result and a link to the details of its scan.
-- A new finding outside every registered folder, such as in `infra/`, counts for **every** registered folder. The pull request scan does not add it to any asset. The scan after the merge records it, as [Code outside the folders](#code-outside-the-folders) explains. The exception is a folder that looks like a project and is not registered, such as a new `services/catalog`: its findings count here for every registered folder, but no scan records them after the merge. [Register the folder](#register-the-folders) to give them an asset.
-- If no registered folder was changed and there is no new finding outside them, the check passes with **No asset affected**.
+- A new finding outside every registered folder, such as in `infra/`, counts for **every** registered folder. The pull request scan does not add it to any asset. The scan after the merge records it, as [Code outside the folders](#code-outside-the-folders) explains.
+- The exception is a folder that looks like a project and is not registered, such as `libs/ui` with a `package.json`. No scan records its findings after the merge, so [register the folder](#register-the-folders) to give them an asset. In the pull request, they count for **no** folder, and the summary lists them under **New findings in folders that are not registered**. That holds only if the folder already looked like a project before the pull request. If the pull request creates or renames it, or adds its dependency file or Dockerfile, the findings count for **every** registered folder.
+- If the pull request changes no registered folder and brings no new finding that counts for one, the check passes with **No asset affected**.
 
 At least one folder must be registered **through a connection**. From then on, every registered folder is covered, including the ones registered by URL. See [Pull Request Scanning](../security-scans/pull-requests/pull-requests.md).
 
