@@ -233,7 +233,10 @@ Variables:
 
 The mutation enqueues an asynchronous sync (same flow as the **Sync** button) and returns immediately. The updated issues appear on the asset once the job completes.
 
-Pre-requisite: the asset must already be linked to a Snyk project via the **Add Project** flow described above. `syncAsset` does not create the association.
+Pre-requisites:
+
+- The asset must already be linked to a Snyk project via the **Add Project** flow described above. `syncAsset` does not create the association.
+- The Conviso API key the pipeline uses must reach the asset, through its Access or a Team, and its profile needs **Assets → View**. The [Service Account (CI/CD)](../platform/user-management.md#service-account-cicd) profile has this permission.
 
 ## How to get the necessary information for the integration
 
