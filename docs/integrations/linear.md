@@ -19,7 +19,7 @@ The Linear integration turns Conviso Platform findings into Linear issues. It co
 
 Both run over the same connection, and each is configured on its own tab of the integration screen. You can set up one, the other, or both.
 
-Linear is one of two providers that support **both sync modes** — nested and flat.
+Linear is one of three providers that support **both sync modes** — nested and flat — with Jira and GitHub Issues.
 
 ## Prerequisites
 

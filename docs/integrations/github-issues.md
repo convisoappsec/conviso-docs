@@ -43,8 +43,8 @@ It subscribes to the **Issues** event only, which is how status changes made on 
 
 ## Connect GitHub Issues
 
-1. In the left menu, click **Integrations**.
-2. Open the **Defect Tracking** tab and click **Connect** on the **GitHub Issues** card.
+1. In the left menu, open **Developer Hub › Integrations**.
+2. Open the **Defect Tracker** tab and click **Connect** on the **GitHub Issues** card.
 3. Click **Install the GitHub App**. GitHub opens the installation page of the App.
 4. Choose the organization, and either **All repositories** or the repositories Conviso Platform may create issues in.
 5. Click **Install**. GitHub sends you back to Conviso Platform and asks you to confirm your access to that installation.
@@ -53,7 +53,7 @@ Conviso Platform checks that your GitHub user can access the installation before
 
 Once connected, the integration screen shows two tabs: **Vulnerabilities** and **Requirements**.
 
-![GitHub Issues integration screen with the Vulnerabilities and Requirements tabs](../../static/img/screenshots/github-issues-integration-20261229-124207.png "The integration screen once connected. Recent deliveries lists every inbound event, and Reconnect installs the App again.")
+![GitHub Issues integration screen with the Vulnerabilities and Requirements tabs](../../static/img/screenshots/github-issues-integration-20261229-124207.png "The integration screen once connected. Recent deliveries shows the integration log, and Reconnect installs the App again.")
 
 :::tip Adding repositories later
 The repository lists show only the repositories the App is installed on. To add one, change the App's installation on GitHub (your organization's **Settings › GitHub Apps › Conviso Defect Tracker › Configure**). It appears in Conviso Platform the next time the list loads.
@@ -98,7 +98,7 @@ GitHub refuses an issue body over 65,536 characters. When a vulnerability's code
 
 ### When a mapped status no longer exists
 
-Issue statuses can be renamed or removed on GitHub. When a mapped status disappears, Conviso Platform **does not pick another one for you**: the issue is not created or not moved, the reason goes to the integration log, and the integration screen shows a warning naming the configuration and the missing status.
+Issue statuses can be renamed or removed on GitHub. When a mapped status disappears, Conviso Platform **does not pick another one for you**: the issue is not created or not moved, the reason goes to **Recent deliveries**, and the integration screen shows a warning naming the configuration and the missing status.
 
 Edit the configuration and save a mapping that matches the repository again. The warning goes away, and the affected vulnerabilities are sent on their next status change, or right away with **Sync with defect tracker** on the vulnerability.
 
@@ -133,7 +133,7 @@ In nested structure, when a GitHub Project is chosen, every issue of the tree is
 ![A Conviso project issue with its requirements as sub-issues, and the activities of one requirement under it](../../static/img/screenshots/github-issues-sub-issues-20261229-124801.png "Nested structure on GitHub: the project issue, a requirement as its sub-issue, and that requirement's activities under it.")
 
 :::caution 100 sub-issues per issue
-GitHub accepts at most 100 sub-issues under one issue. A project with more than 100 requirements, or a requirement with more than 100 activities, still gets every issue created and added to the Project, but the ones past the limit stay outside the hierarchy. The integration log says which, and why.
+GitHub accepts at most 100 sub-issues under one issue. A project with more than 100 requirements, or a requirement with more than 100 activities, still gets every issue created and added to the Project, but the ones past the limit stay outside the hierarchy. **Recent deliveries** says which, and why.
 :::
 
 ### Step 2 and 3 — Status mappings
@@ -185,7 +185,7 @@ When this happens, Conviso Platform moves the issue back to the status mapped to
 
 1. Move an issue Conviso Platform created to another status.
 2. Open the corresponding vulnerability or activity in Conviso Platform and confirm the status changed.
-3. If it did not, open **Recent deliveries** on the integration screen. Every inbound event is recorded there — applied, skipped, or refused, with the reason.
+3. If it did not, open **Recent deliveries** on the integration screen. It is the integration log: what Conviso Platform sent, and the status events of linked issues it processed — applied, skipped, or refused, with the reason. Deliveries dropped before that, such as changes made by Conviso Platform itself or events of issues it did not create, are not listed.
 
 ## Rate limits and large batches
 
@@ -215,7 +215,7 @@ The GitHub App stays installed on your organization. To remove it, uninstall it 
 | A warning says the status mapping is out of date | A mapped issue status no longer exists in the repository. Edit the configuration and save the mapping again. |
 | A vulnerability or activity does not change when the issue moves | The GitHub status is not mapped. **Recent deliveries** names the status that arrived. |
 | An issue moved to the status mapped to *Fixed* came back with a comment | Expected: a vulnerability is fixed only by a new scan or a validated retest. See [Receiving status changes from GitHub](#receiving-status-changes-from-github). |
-| Some requirement issues are not sub-issues of their parent | The parent already has GitHub's maximum of 100 sub-issues. The integration log names them. |
+| Some requirement issues are not sub-issues of their parent | The parent already has GitHub's maximum of 100 sub-issues. **Recent deliveries** names them. |
 | Updates take a while to reach GitHub | The sending queue is pacing writes under GitHub's limit. The integration screen shows how many are waiting and the estimated finish. |
 
 ## Support
