@@ -37,11 +37,12 @@ Each external provider maps this model to its own native hierarchy — when it h
 |---|---|---|---|---|
 | Jira | Nested or flat | Epic | Story | Sub-task |
 | Linear | Nested or flat | Project | Issue | Sub-issue |
+| GitHub Issues | Nested or flat | Issue | Sub-issue | Sub-issue |
 | Asana | Flat only | — | — | Task |
 | Zendesk | Flat only | — | — | Ticket |
 | Freshdesk | Flat only | — | — | Ticket |
 
-In **flat** structure, Linear, Asana, Zendesk and Freshdesk send only the activities. A tracker with no hierarchy has nowhere to hang a project or a requirement card, and a card nobody can act on only raises the question of what it is for — so the project and the requirement travel as context in the activity's description, each with a link back to Conviso Platform.
+In **flat** structure, Linear, GitHub Issues, Asana, Zendesk and Freshdesk send only the activities. A tracker with no hierarchy has nowhere to hang a project or a requirement card, and a card nobody can act on only raises the question of what it is for — so the project and the requirement travel as context in the activity's description, each with a link back to Conviso Platform.
 
 Jira's flat structure is its **Metadata** mode, which still creates the project, each requirement and each activity as independent top-level issues, related by reference labels — see [Sync modes](./jira-requirements.md#sync-modes).
 
@@ -58,7 +59,7 @@ Every Requirements Sync integration supports:
 - **Manual Sync** — Creates or refreshes the external hierarchy on demand, reconciling created, updated, and removed items.
 - **Auto Sync** — Sends changes automatically when a project, requirement, or activity is created, updated, or removed.
 - **Status mappings** — Link Conviso Platform statuses to the external workflow statuses, per level.
-  - **Linear, Asana, Zendesk and Freshdesk** never ask for a requirement mapping: a requirement has no status of its own in Conviso Platform, so where a requirement card exists its status is derived from the activities under it and placed with the activity mapping. A given external status may be claimed by only one Conviso Platform status per level — two would be undecidable when the change comes back from the tracker, so the configuration is refused.
+  - **Linear, GitHub Issues, Asana, Zendesk and Freshdesk** never ask for a requirement mapping: a requirement has no status of its own in Conviso Platform, so where a requirement card exists its status is derived from the activities under it and placed with the activity mapping. A given external status may be claimed by only one Conviso Platform status per level — two would be undecidable when the change comes back from the tracker, so the configuration is refused.
   - **Jira** maps requirement statuses in its own wizard step and uses them as configured; a status left unmapped there is not moved. Only a configuration that maps no requirement status at all falls back to the activity mapping. Jira also accepts two Conviso Platform statuses on the same Jira status.
 - **Recent deliveries** — Integration logs that record successful syncs, skipped updates, unmapped statuses, and external errors.
 
@@ -70,6 +71,7 @@ Select the guide for your tool:
 |---|---|---|
 | Jira | Available | [Jira Requirements Integration](./jira-requirements.md) |
 | Linear | Available | [Linear](./linear.md) |
+| GitHub Issues | Available | [GitHub Issues](./github-issues.md) |
 | Asana | Available | [Asana](./asana.md) |
 | Zendesk | Available | [Zendesk](./zendesk.md) |
 | Freshdesk | Available | [Freshdesk](./freshdesk.md) |
