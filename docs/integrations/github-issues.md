@@ -53,6 +53,8 @@ Conviso Platform checks that your GitHub user can access the installation before
 
 Once connected, the integration screen shows two tabs: **Vulnerabilities** and **Requirements**.
 
+![GitHub Issues integration screen with the Vulnerabilities and Requirements tabs](../../static/img/screenshots/github-issues-integration-20261229-124207.png "The integration screen once connected. Recent deliveries lists every inbound event, and Reconnect installs the App again.")
+
 :::tip Adding repositories later
 The repository lists show only the repositories the App is installed on. To add one, change the App's installation on GitHub (your organization's **Settings › GitHub Apps › Conviso Defect Tracker › Configure**). It appears in Conviso Platform the next time the list loads.
 :::
@@ -71,6 +73,8 @@ On the **Vulnerabilities** tab, click **Add configuration**:
 
 Only the **Identified** status is required in the mapping. A vulnerability is born `identified`, so without that row no issue is ever created.
 
+![Add configuration dialog with the repository, the GitHub Project and the status mapping](../../static/img/screenshots/github-issues-vulnerability-configuration-20261229-124312.png "A default configuration: the repository, an optional GitHub Project, and the mapping suggested from the repository's issue statuses.")
+
 ### Status mapping
 
 The statuses offered are the repository's own [issue statuses](https://docs.github.com/en/issues), such as *Todo*, *In progress*, *In review*, *Done* and *Not planned*, and the mapping comes pre-filled with a suggestion you can change.
@@ -87,6 +91,8 @@ Changing the repository clears the mapping and the GitHub Project: statuses belo
 | Body | ID, type, category, asset, severity, description, impact, steps to reproduce and solution, with code, requests and responses in code blocks, and a link back to the vulnerability in Conviso Platform. |
 | Label | The vulnerability severity, such as `severity:high`. When the severity changes, the label is swapped. Only that label is touched: labels your team adds stay. |
 | Status | The one mapped to the vulnerability's status. |
+
+![A vulnerability issue created by the integration, with its severity label and its GitHub Project](../../static/img/screenshots/github-issues-vulnerability-issue-20261229-124718.png "A vulnerability issue: its status, the severity label, the body with the vulnerability's details, and the GitHub Project it was added to.")
 
 GitHub refuses an issue body over 65,536 characters. When a vulnerability's code, request or response would go past it, those blocks are shortened with a note saying how much was left out, and the full content stays in Conviso Platform. The link back is always kept.
 
@@ -120,7 +126,11 @@ Choose which Conviso Platform projects to send, the repository that receives the
 
 Projects already synced with this integration are not listed: a project can only have one configuration per tracker.
 
+![Requirements configuration wizard, first step, with the project, the repository, the GitHub Project and the nested structure](../../static/img/screenshots/github-issues-requirements-structure-20261229-124249.png "The first step of the requirements wizard, in nested structure.")
+
 In nested structure, when a GitHub Project is chosen, every issue of the tree is added to it — not only the top one. GitHub adds a sub-issue to its parent's Project only through the Project's *Auto-add sub-issues* workflow, which your team may have turned off.
+
+![A Conviso project issue with its requirements as sub-issues, and the activities of one requirement under it](../../static/img/screenshots/github-issues-sub-issues-20261229-124801.png "Nested structure on GitHub: the project issue, a requirement as its sub-issue, and that requirement's activities under it.")
 
 :::caution 100 sub-issues per issue
 GitHub accepts at most 100 sub-issues under one issue. A project with more than 100 requirements, or a requirement with more than 100 activities, still gets every issue created and added to the Project, but the ones past the limit stay outside the hierarchy. The integration log says which, and why.
@@ -168,6 +178,8 @@ Moving an issue to the status mapped to **Fixed** does not fix the vulnerability
 
 When this happens, Conviso Platform moves the issue back to the status mapped to the vulnerability's current status and comments once on the issue explaining why, with a link to the vulnerability.
 :::
+
+![Comment the integration leaves on an issue moved to a fixed status](../../static/img/screenshots/github-issues-refusal-comment-20261229-124726.png "The comment left on the issue when a fixed status is refused.")
 
 ### Verify it works
 
