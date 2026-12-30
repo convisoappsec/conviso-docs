@@ -147,6 +147,7 @@ When a scan cannot start, the Platform explains why instead of failing silently.
 | :--- | :--- |
 | *Only repository assets can be scanned by the AST* | AST needs a repository asset. Associate the repository first |
 | *Asset is archived* | Unarchive the asset |
+| *On-demand scans of a declared monorepo run on a folder, once monorepo scanning is enabled and the repository is linked to a GitHub, GitLab, Azure DevOps or Bitbucket integration.* | Usually, no folder of the monorepo was registered through a connection. Register one new folder that way. See [Scans on merge and Run AST](../../platform/monorepo.md#scans-on-merge-and-run-ast) |
 | *This asset is not linked to a GitHub, GitLab, Azure DevOps or Bitbucket integration* | Connect the integration and associate the repository |
 | *AST scans are disabled for this integration* | Re-enable AST scans in the integration settings |
 | *The AST orchestrator is not configured for this integration* | Fill in the orchestrator repository, workflow, and ref — see the provider guides above |

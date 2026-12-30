@@ -107,6 +107,10 @@ The Selection Form showing the projects registered in Checkmarx One will appear 
 
 **Obs: Currently, when you select and import a project from Checkmarx, an asset will be created for each existing branch in that project in Checkmarx, and the vulnerabilities present in the latest scan of each branch will be imported.**
 
+:::info Monorepos
+When several projects of Checkmarx share one repository, fill in **Repository** and then **Folder** for each one, such as `services/auth`. Each project then reports to the asset of its folder. In a repository declared as a monorepo, the folder is required. See [Set up a monorepo](../platform/monorepo.md#third-party-scanners).
+:::
+
 ## General Information on Operation
 
 In this section, we will address crucial information about the integration's operation. This includes details about the synchronization process, as well as the status mapping between the involved platforms.

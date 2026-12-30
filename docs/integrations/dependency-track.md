@@ -79,6 +79,10 @@ With the integration configured, you can now start importing your projects. To d
 
 Next, select the projects you want to import into the Conviso Platform and click **Add**.
 
+:::info Monorepos
+When several projects of Dependency-Track share one repository, fill in **Repository** and then **Folder** for each one, such as `services/auth`. Each project then reports to the asset of its folder. In a repository declared as a monorepo, the folder is required. See [Set up a monorepo](../platform/monorepo.md#third-party-scanners).
+:::
+
 <div style={{textAlign: 'center'}}>
 
 ![img](../../static/img/dependency-track-img11.png)

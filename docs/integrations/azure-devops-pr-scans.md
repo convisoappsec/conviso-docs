@@ -72,6 +72,20 @@ A scan is triggered when:
 
 Conviso posts a PR status in Azure DevOps while the scan is running (`pending`) and updates it when processing finishes.
 
+In a [monorepo](../platform/monorepo.md#pull-request-scans), there is still one status for each PR:
+
+{/* monorepo-pr-scans off: start */}
+
+- While PR scans of monorepos are off for your company, the PR is not scanned. The status says so and does not block the merge.
+
+{/* monorepo-pr-scans off: end */}
+
+{/* monorepo-pr-scans on: start */}
+
+- When they are on, the status shows the worst result among the folders that the PR affects.
+
+{/* monorepo-pr-scans on: end */}
+
 ### 3. Findings Comment
 
 After completion, Conviso updates a PR comment with:

@@ -102,6 +102,10 @@ To link Snyk targets to Conviso Platform assets:
 
 ![Snyk integration — Add Project dialog](/img/snyk/04-add-project.png)
 
+:::info Monorepos
+When several projects of Snyk share one repository, fill in **Repository** and then **Folder** for each one, such as `services/auth`. Each project then reports to the asset of its folder. In a repository declared as a monorepo, the folder is required. See [Set up a monorepo](../platform/monorepo.md#third-party-scanners).
+:::
+
 The import runs **asynchronously** in the background. You will see the toast: _"Your configurations are saving. This process is asynchronous."_
 
 For each Snyk project, the platform:

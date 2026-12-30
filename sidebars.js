@@ -208,6 +208,7 @@ module.exports = {
             'platform/security-gate',
             'platform/asset-management',
             'platform/repositories-and-branches',
+            'platform/monorepo',
             {
               type: "category",
               label: "SSL Certificates",

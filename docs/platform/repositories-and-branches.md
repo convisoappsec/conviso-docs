@@ -24,6 +24,10 @@ With the repository model:
 * **The repository's risk score reflects its default branch**, so the number you track is the
   risk of the code you actually ship.
 
+The exception is a **monorepo**: a repository with several services can have one asset for each
+folder, instead of one for the whole repository. Each of those assets tracks its own branches. See
+[Set up a monorepo](./monorepo.md).
+
 :::note
 Assets created before the repository model become repositories when your scans report a repository
 address **and** a branch; anything left over is combined with the help of the Conviso team. Always
@@ -86,6 +90,8 @@ measuring a branch you never declared.
 There is **no minimum version** enforced by the platform. What matters is capability, not version:
 whatever reports your scans has to be able to send both values. If you use a Conviso task or
 plugin in your pipeline, check that it is on a version that offers repository and branch fields.
+The exception is a company with a [monorepo](./monorepo.md#1-update-conviso-ast): there, every
+pipeline needs Conviso AST 4.2.0 or newer.
 
 The [GitHub Sync Task action](../integrations/github-actions.md#repository-and-branch), the
 [GitLab Sync component](../integrations/gitlab.md#repository-and-branch) and the
@@ -258,6 +264,10 @@ save error, so if you see one right after entering a Repository URL, the most li
 the repository is already registered. Search the Repositories list for its name or its Git URL and
 open the existing entry.
 :::
+
+If your company has monorepo support, the form also asks **What becomes an asset?**. Choose **The
+whole repository** for one asset, or **Folders of a monorepo** for one asset for each folder. See
+[Set up a monorepo](./monorepo.md#register-the-folders).
 
 The **Asset Name** field is always shown, for repositories and for older assets alike. The
 **Repository URL** field appears when you edit any asset, including older assets that do not have
@@ -528,6 +538,10 @@ Branch selection depends on the scanner:
 
 The branch you choose here is where that project's findings appear from then on.
 
+Each project row also has a **Folder** column, for a project that scans one folder of a monorepo.
+Fill it in after the repository, such as `services/auth`. In a repository declared as a monorepo
+the folder is required. See [Third-party scanners](./monorepo.md#third-party-scanners).
+
 ### Defect trackers
 
 The configuration form of **Jira V2**, **ServiceNow**,
@@ -631,6 +645,7 @@ the team before requesting it.
 * [Asset Management](./asset-management.md) — the asset list, filters, creation and export flows
   that also apply to repositories.
 * [Vulnerabilities](./vulnerabilities.md) — the vulnerability list, filters and detail page.
+* [Set up a monorepo](./monorepo.md) — one asset for each folder of a repository.
 * [Risk Score](./risk-score.md) — how the risk score of a repository is computed.
 * [SBOM Management](./sbom-management.md) — component inventory for your repositories.
 
