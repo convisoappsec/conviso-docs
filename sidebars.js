@@ -56,6 +56,7 @@ module.exports = {
       collapsible: false,
       items: [
         'access-management/users-and-access',
+        'access-management/signing-in',
         {
           type: "category",
           label: "Posture Management",

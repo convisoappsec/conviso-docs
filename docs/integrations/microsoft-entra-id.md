@@ -13,6 +13,10 @@ In this tutorial, you'll learn how to integrate Conviso Platform SSO with Micros
 - Enable your users to be automatically signed-in to Conviso Platform SSO with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
+:::note
+This page sets up your company's SSO with Microsoft Entra ID. The **Continue with Microsoft** button on the login page is a different sign-in option and does not depend on this integration. See [Signing In](../access-management/signing-in.md#not-the-sso-integration).
+:::
+
 ### Prerequisites
 To get started, you need the following items:
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/free/).
@@ -174,19 +178,19 @@ The SSO test process is mandatory in the Microsoft Entra ID provider. Follow the
 
 </div>
 
-3. You will be redirected to the new Conviso login page. Click **SSO access**.
+3. You will be redirected to the Conviso login page. Click **SSO access**.
 
 <div style={{textAlign: 'center'}}>
 
-![img](../../static/img/new-page-login-img1.png "Conviso Platform integrations.")
+![Login page with SSO access highlighted](../../static/img/signing-in/login-sso-access.png "Conviso Platform integrations.")
 
 </div>
 
-4. Enter your provider email and click **Log in**.
+4. Enter your provider email and click **Log in with SSO**.
 
 <div style={{textAlign: 'center'}}>
 
-![img](../../static/img/new-page-login-img2.png "Conviso Platform integrations.")
+![Log in with SSO page](../../static/img/signing-in/login-sso.png "Conviso Platform integrations.")
 
 </div>
 

@@ -158,19 +158,19 @@ Follow these steps to test the integration:
 
 1. Click this link: https://app.conviso.io/spa/auth/login
 
-2. You You will be redirected to the new Conviso login page. Click **SSO access**.
+2. You will be redirected to the Conviso login page. Click **SSO access**.
 
 <div style={{textAlign: 'center'}}>
 
-![img](../../static/img/new-page-login-img1.png  "Conviso Platform integration.")
+![Login page with SSO access highlighted](../../static/img/signing-in/login-sso-access.png  "Conviso Platform integration.")
 
 </div>
 
-3. Enter your provider email and click **Log in**.
+3. Enter your provider email and click **Log in with SSO**.
 
 <div style={{textAlign: 'center'}}>
 
-![img](../../static/img/new-page-login-img2.png  "Conviso Platform integration.")
+![Log in with SSO page](../../static/img/signing-in/login-sso.png  "Conviso Platform integration.")
 
 </div>
 

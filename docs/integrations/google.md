@@ -17,6 +17,10 @@ Benefits:
 
 - User control.
 
+:::note
+This page sets up your company's SSO with Google Workspace. The **Continue with Google** button on the login page is a different sign-in option and does not depend on this integration. See [Signing In](../access-management/signing-in.md#not-the-sso-integration).
+:::
+
 ## Google Web App Setup
 
 :::note
