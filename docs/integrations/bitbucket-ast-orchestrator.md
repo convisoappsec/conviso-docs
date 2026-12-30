@@ -159,9 +159,6 @@ pipelines:
                 https://app.conviso.io)
                   export CONVISO_API_URL="https://api.conviso.io"
                   ;;
-                https://staging.conviso.io)
-                  export CONVISO_API_URL="https://api.staging.conviso.io"
-                  ;;
               esac
             - export CONVISO_REPO_FULL_NAME="$repo_full_name"
             - |
@@ -257,7 +254,7 @@ Manual test (optional): on the orchestrator, **Run pipeline** → custom pipelin
 | Merge done, no pipeline | **Conviso AST Scans** off in Scan Setup; workspace/repository/Orchestrator branch incomplete (the setup reads **Needs attention**); asset disabled or not imported; PR destination ≠ asset branch / Ref; webhooks unhealthy |
 | `Requested selector is not found` | `pipelines.custom.run-ast-scan` missing on the **exact Ref** configured in Conviso |
 | Token / clone fails (HTTP 4xx) | `repo_full_name` not an imported asset for that API key/company; wrong environment (`CONVISO_API_KEY` vs `api_url`); Bitbucket integration not authorized / OAuth user lacks access |
-| Unreadable / HTML response from Platform | Use the API host (`api.*`), not `app.*` / `staging.*`. The template normalizes those hosts automatically |
+| Unreadable / HTML response from Platform | Use the API host (`api.*`), not `app.*` / `staging.*`. The template only converts `app.conviso.io` automatically |
 | Scanner missing `CONVISO_COMPANY_ID` | Manual run without `company_id` and without variable `CONVISO_COMPANY_ID` |
 | Wrong code scanned | Merge target / `branch` mismatch; confirm you merged into the configured destination branch |
 
